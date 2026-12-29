@@ -224,7 +224,7 @@ body:after{background:radial-gradient(circle at 12% 18%,#ff62b744,transparent 24
 .finale-script{font-family:Georgia,serif;font-style:italic;font-size:1.1rem;color:#b24f91;margin:7px 0}
 .finale-confetti{margin-top:12px;font-size:1.25rem;letter-spacing:.2em}
 @media(prefers-reduced-motion:reduce){.finale-portrait{animation:none}}
-</style>
+/* Screenshot-friendly answer card */\n.answer-screenshot-card{margin:14px 0;padding:17px 15px;border:2px solid #f3b5d0;border-radius:20px;background:linear-gradient(145deg,#fff,#fff0f6);text-align:left;box-shadow:0 8px 24px #a45a7b22}.answer-screenshot-card>p:first-child{text-align:center;color:#a13b69;margin-bottom:13px}.answer-line{padding:9px 10px;margin:7px 0;border-radius:12px;background:#fff5fa;border:1px solid #f8d5e3;color:#63334d;font-size:.9rem;overflow-wrap:anywhere}.answer-screenshot-card .tiny-note{text-align:center;margin:12px 0 0}\n</style>
 </head>
 <body>
 <svg id="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
@@ -374,7 +374,7 @@ function start() {
     rain(["💗","✨","🌸","💌","🫧"]);
     speakIntroBoy("Hey! I made this just for you. Follow along and have fun, okay?");
     setTimeout(() => {
-      page("sakura", "", `<div class="intro-kicker">OPENED WITH LOVE</div><h1>Hey, you. ♡</h1><p>A little fun, a little flirting, and a few questions for you. 💗</p><p class="maker-sign">At the end, tap “Send my answers” to send your name and all your answers to Ashok on WhatsApp. Just press Send in WhatsApp. 💌</p>`,
+      page("sakura", "", `<div class="intro-kicker">JUST A LITTLE GAME ♡</div><h1>Hey, you. ♡</h1><p>First things first: this is just a fun little game, not a serious test. 😄</p><p>A little flirting, silly choices and cute surprises. No pressure at all — just enjoy yourself. 💗</p><p class="maker-sign">At the end, you can send your answers on WhatsApp <b>or take a screenshot</b> and share it with Ashok. Your choice. 💌</p>`,
         [["Okay, I'm listening 🥰", () => { playMusic(); askName(); }, "main"]]);
     }, 700);
   };
@@ -476,11 +476,18 @@ const ticket = () => { rain(["🎉","💖","🌹"]); page("night", couple,
   [["Send to " + YOUR_NAME + " 💌", () => { if ($("msg").value) answers.push("Message → " + $("msg").value); finish(); }, "main"]]); };
 
 function finish() {
-  const ticketText = "💌 HER REPLY TO ASHOK 💌\nName: " + her + "\n\n" + answers.join("\n") + "\n\nSent from the little surprise website 💗";
+  const ticketText = "💌 HER REPLY TO ASHOK 💌\\nName: " + her + "\\n\\n" + answers.join("\\n") + "\\n\\nSent from the little surprise website 💗";
   const whatsappUrl = "https://wa.me/97577458410?text=" + encodeURIComponent(ticketText);
   page("sakura", cat,
-    `<h1>Your answers are ready, ${her} 💌</h1><p>Tap the WhatsApp button below. Your name and every answer will be added to a message for Ashok.</p><p><b>Important:</b> WhatsApp will open with your message ready. Please tap <b>Send</b> there so Ashok receives all your answers. 💗</p>`,
-    [["Send my answers to Ashok on WhatsApp 💚", () => { window.location.href = whatsappUrl; }, "main"], ["One last surprise ✨", finale]]);
+    `<h1>That's a wrap, ${her}! 💌</h1><p>Your little game is complete. Pick whichever way is easiest to share your answers with Ashok.</p><p class="tiny-note">You don't need to have his WhatsApp number saved to use the WhatsApp option.</p>`,
+    [["Send answers on WhatsApp 💚", () => { window.location.href = whatsappUrl; }, "main"], ["Make a screenshot of my answers 📸", showAnswerScreenshot, ""], ["One last surprise ✨", finale]]);
+}
+function showAnswerScreenshot() {
+  const safe = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const rows = answers.length ? answers.map(a => `<p class="answer-line">${safe(a)}</p>`).join("") : '<p>No answers yet.</p>';
+  page("sakura", cat,
+    `<div class="intro-kicker">YOUR LITTLE REPLY 💗</div><h1>${safe(her)}'s answers</h1><div class="answer-screenshot-card"><p><b>💌 A little reply for Ashok</b></p>${rows}<p class="tiny-note">Made with a little smile ♡</p></div><p>Take a screenshot of this page, then send the picture to Ashok in any chat app you use. 📸</p><p class="tiny-note">On most phones: press the Power + Volume Down buttons together.</p>`,
+    [["Back to sharing options 💌", finish, "main"], ["One last surprise ✨", finale]]);
 }
 function finale() {
   page("night", `<div class="finale-portrait"><div class="finale-orbit">✦　♡　✦</div><img src="${PHOTO}" alt="Ashok"><span class="finale-heart">♡</span></div>`, `<div class="finale-card"><div class="intro-kicker">ONE LAST THING</div><div class="finale-script">Just for you, ${her} 💗</div><h1>And now… meet the human behind the little surprise. 🌹</h1><p>I hope this made you smile. You deserve all the sweetest things. ✨</p><p class="tiny-note">Whatever your answer, thank you for giving my little surprise a chance. Your smile is already a win. ♡</p><div class="maker-sign">With love and a shy smile,<br><strong>${YOUR_NAME}</strong> ♡</div><div class="finale-confetti">🌸 💖 ✨ 🦋 💫</div></div>`);
