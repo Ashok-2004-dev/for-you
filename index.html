@@ -136,6 +136,11 @@ input{min-height:46px}
 .mail-launched{animation:mailBurst 1.05s cubic-bezier(.2,.8,.2,1) forwards;pointer-events:none}@keyframes mailBurst{0%{transform:scale(1) rotate(0);opacity:1}35%{transform:scale(1.18) rotate(-7deg);box-shadow:0 0 45px #fff}100%{transform:translateY(-115vh) scale(.15) rotate(28deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.cinema-intro:before,.cinema-stars,.cinema-light,.delivery-boy,.delivery-character,.delivery-halo,.delivery-bag,.delivery-trail{animation:none}.mail-launched{animation:none;opacity:0;transition:opacity .25s}}
 
+/* Tiny maker cameo + delightful tap feedback */
+.tiny-maker-photo{width:54px;height:54px;margin:5px auto 12px;padding:3px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#ffd4e5,#fff1b8,#c8b8ff);box-shadow:0 0 0 3px #fff8,0 0 18px #f58bb8aa;display:grid;place-items:center}
+.tiny-maker-photo img,.tiny-maker-photo .me,.tiny-maker-photo .portrait{width:48px!important;height:48px!important;max-width:48px!important;max-height:48px!important;object-fit:cover;border-radius:50%}
+.click-spark{position:fixed;z-index:99;pointer-events:none;font-size:1.5rem;animation:tapSpark .85s ease-out forwards;text-shadow:0 2px 10px #e66aa8}
+@keyframes tapSpark{0%{opacity:0;transform:scale(.35) rotate(-20deg)}25%{opacity:1;transform:scale(1.25) rotate(12deg)}100%{opacity:0;transform:translateY(-48px) scale(.7) rotate(30deg)}}
 /* Three-second letter arrival and photo reveal */
 .countdown-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;margin:2px auto 12px;color:#8d4169}
 .countdown-wrap span{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#fff,#ffd5e5);border:2px solid #fff;box-shadow:0 0 22px #f58bb8;font-size:1.65rem;font-weight:900;animation:countBeat .8s ease-in-out infinite}
@@ -254,7 +259,7 @@ function page(scene, actor, html, options = []) {
   box.className = ["pop","a1","a2","a3","a4"][clicks++ % 5]; $("flash").className = "go";
   options.forEach(([label, fn, cls]) => {
     const b = document.createElement("button");
-    b.textContent = label; if (cls) b.className = cls; b.onclick = fn; box.appendChild(b);
+    b.textContent = label; if (cls) b.className = cls; b.onclick = () => { clickSurprise(); fn(); }; box.appendChild(b);
   });
   document.querySelectorAll(".cat-help-fab").forEach(el => el.remove());
   if (!html.includes('cinema-intro') && !html.includes('cat-assistant')) {
@@ -264,6 +269,16 @@ function page(scene, actor, html, options = []) {
     help.onclick = openCatAssistant;
     document.body.appendChild(help);
   }
+}
+function clickSurprise() {
+  const bits = ["✨","💗","🌸","🐾","💫","💕","😚"];
+  const el = document.createElement("span");
+  el.className = "click-spark";
+  el.textContent = bits[Math.floor(Math.random() * bits.length)];
+  el.style.left = (18 + Math.random() * 64) + "vw";
+  el.style.top = (28 + Math.random() * 42) + "vh";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 850);
 }
 function rain(list) {
   for (let i = 0; i < 14; i++) setTimeout(() => {
@@ -282,25 +297,18 @@ function ask(scene, actor, question, choices, next) {
 
 /* ---------- the story ---------- */
 function start() {
-  page("night", boy(), `<div class="cinema-intro"><div class="cinema-stars"></div><div class="cinema-light light-a"></div><div class="cinema-light light-b"></div><div class="intro-label">A PERSONAL DELIVERY · FROM ASHOK</div><div class="delivery-boy"><div class="delivery-halo"></div><div class="delivery-character">${boy()}</div><div class="delivery-bag">✉️</div><div class="delivery-trail">✦　♡　✧</div></div><h1 class="cinema-title">Hey… I have a<br><em>letter for you.</em> 💌</h1><p class="cinema-subtitle">Just for you. Open it when the little countdown ends. ♡</p><div class="countdown-wrap"><span id="letterCountdown">3</span><small>seconds until your letter arrives</small></div><div class="mail-card" id="ashokLetter" role="button" tabindex="0" aria-label="Open Ashok’s letter"><div class="mail-card-top">PRIVATE · JUST FOR YOU</div><div class="mail-card-icon">💌</div><div class="mail-card-bottom">YOUR LETTER</div><div class="mail-card-seal">A</div></div><p class="cinema-hint">A little something from me to you 🤍</p></div>`, []);
+  page("night", boy(), `<div class="cinema-intro"><div class="cinema-stars"></div><div class="cinema-light light-a"></div><div class="cinema-light light-b"></div><div class="intro-label">A PERSONAL DELIVERY · FROM ASHOK</div><div class="delivery-boy"><div class="delivery-halo"></div><div class="delivery-character">${boy()}</div><div class="delivery-bag">✉️</div><div class="delivery-trail">✦　♡　✧</div></div><h1 class="cinema-title">Hey… I have a<br><em>letter for you.</em> 💌</h1><p class="cinema-subtitle">A little something from me. No rush… just tap the letter. ♡</p><div class="mail-card" id="ashokLetter" role="button" tabindex="0" aria-label="Open Ashok’s letter"><div class="mail-card-top">PRIVATE · JUST FOR YOU</div><div class="mail-card-icon">💌</div><div class="mail-card-bottom">YOUR LETTER</div><div class="mail-card-seal">A</div></div><p class="cinema-hint">Psst… it’s got your name written all over it 🤍</p></div>`, []);
   const letter = $("ashokLetter");
-  let opened = false, remaining = 3;
-  const countdown = $("letterCountdown");
-  const timer = setInterval(() => {
-    if (opened) { clearInterval(timer); return; }
-    remaining -= 1;
-    if (countdown) countdown.textContent = remaining > 0 ? String(remaining) : "♡";
-    if (remaining <= 0) { clearInterval(timer); openLetter(); }
-  }, 1000);
+  let opened = false;
   const openLetter = () => {
-    if (opened) return; opened = true; clearInterval(timer);
+    if (opened) return; opened = true;
     letter.classList.add("mail-launched");
     rain(["💗","✨","🌸","💌","🫧"]);
     speakIntroBoy("Hey… I have a letter for you. It's from me. I hope it makes you smile.");
     setTimeout(() => {
-      page("sakura", me("A little hello from Ashok 💗"), `<div class="photo-reveal"><span class="photo-chip">THE BOY BEHIND THIS LITTLE SURPRISE</span><div class="photo-frame">${me("Ashok · made with a smile ♡")}</div><div class="photo-stamp">✦ REAL HUMAN<br>♡ REAL FEELINGS</div></div><div class="intro-kicker">OPENED WITH LOVE</div><h1>Hey, you. ♡</h1><p>I made this little world just to make you smile.</p><p class="maker-sign">No big speech… just a letter, from me to you. 💌</p>`,
+      page("sakura", me("A little hello from Ashok 💗"), `<div class="tiny-maker-photo">${me("Ashok ♡")}</div><div class="intro-kicker">OPENED WITH LOVE</div><h1>Hey, you. ♡</h1><p>I made this little world just to make you smile.</p><p class="maker-sign">No big speech… just me, trying to make you grin. 💌</p>`,
         [["Okay, I'm listening 🥰", () => { playMusic(); askName(); }, "main"]]);
-    }, 950);
+    }, 700);
   };
   letter.addEventListener("click", openLetter);
   letter.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLetter(); } });
