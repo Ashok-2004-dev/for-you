@@ -256,14 +256,13 @@ function page(scene, actor, html, options = []) {
     const b = document.createElement("button");
     b.textContent = label; if (cls) b.className = cls; b.onclick = fn; box.appendChild(b);
   });
+  document.querySelectorAll(".cat-help-fab").forEach(el => el.remove());
   if (!html.includes('cinema-intro') && !html.includes('cat-assistant')) {
     const help = document.createElement("button");
     help.type = "button"; help.className = "cat-help-fab"; help.textContent = "🐱 Need help?";
     help.setAttribute("aria-label", "Ask Whiskers for help");
     help.onclick = openCatAssistant;
     document.body.appendChild(help);
-  } else {
-    document.querySelectorAll(".cat-help-fab").forEach(el => el.remove());
   }
 }
 function rain(list) {
