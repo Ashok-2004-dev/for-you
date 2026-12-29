@@ -84,6 +84,13 @@ input{min-height:46px}
 @media(min-width:700px){main{justify-content:center;padding-top:70px}#actor{width:205px}#box{max-width:450px}}
 @media(max-height:650px){main{justify-content:center;padding-top:56px}#actor{width:125px;max-height:22vh}.me{width:min(42vw,160px);max-height:25vh}#box{padding:15px 16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+#theme{position:fixed;top:10px;right:82px;z-index:7;width:auto;min-height:42px;padding:8px 12px;border:1px solid #fff8;border-radius:30px;background:#fff0f3ed;color:#9d2857;box-shadow:0 4px 20px #0003;font-size:.82rem}
+body[data-lighting="light"]{background:linear-gradient(145deg,#fff0f6,#f5edff 55%,#e7f8ff);color:#43223d}
+body[data-lighting="light"] #scene{filter:brightness(1.17) saturate(1.12)}
+body[data-lighting="light"] #box{background:linear-gradient(160deg,#fffffff7,#fff0f7f5);border-color:#fff;box-shadow:0 0 25px #ffb4d988,0 0 60px #c8a8ff77}
+body[data-lighting="light"] #music,body[data-lighting="light"] #voice,body[data-lighting="light"] #theme{background:#fffdf2;color:#9b3d70}
+body[data-lighting="night"] #scene{filter:brightness(.88) saturate(1.08)}
+@media(max-width:380px){#theme{right:76px;padding:7px 9px;font-size:.75rem}}
 #voice{position:fixed;top:10px;left:10px;z-index:7;width:auto;min-height:42px;padding:8px 12px;border:1px solid #fff8;background:#fff0f3ed;color:#9d2857;box-shadow:0 4px 20px #0003;font-size:.82rem}
 .ashok-portrait{position:relative;width:fit-content;margin:0 auto}
 .ashok-portrait .me{width:min(52vw,205px);max-height:30vh;object-fit:cover}
@@ -222,6 +229,7 @@ body:after{background:radial-gradient(circle at 12% 18%,#ff62b744,transparent 24
 <body>
 <svg id="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
 <button id="music" hidden aria-label="Music on or off">🔊</button>
+<button id="theme" type="button" aria-label="Switch between night and light mood">☀️ Light</button>
 <button id="voice" type="button" aria-label="Toggle Whiskers voice">🐱 Voice on</button>
 <div id="live" aria-hidden="true"></div>
 <div id="flash"></div>
@@ -274,16 +282,23 @@ const SCENES = {
 
 /* ---------- live layer: each scene has its own movement, colour and tune ---------- */
 const MOOD = {
-  night:  {e:"✨⭐💫🌙", move:"twinkle", c:"#e5386d", speed:520, wave:"sine",     notes:[523,659,784,988,784,659,587,698]},
-  sakura: {e:"🌸🌸🦋🌷", move:"drop",    c:"#ff5c85", speed:420, wave:"sine",     notes:[659,784,880,1047,880,784,659,587]},
-  sunset: {e:"🕊️💕☁️✨", move:"drift",  c:"#d9480f", speed:600, wave:"triangle", notes:[440,554,659,554,494,587,740,659]},
-  spooky: {e:"👻🦇💀🎃", move:"drift",   c:"#9c2a6b", speed:300, wave:"triangle", notes:[330,392,330,466,440,330,294,311]},
-  city:   {e:"🎆💖🚀✨", move:"rise",    c:"#d6336c", speed:250, wave:"triangle", notes:[523,523,784,659,880,784,659,587]},
-  candy:  {e:"🎈🍭🧁🍓", move:"rise",    c:"#c9184a", speed:280, wave:"sine",     notes:[784,659,784,1047,988,784,880,784]}
+  night:  {e:"✨⭐💫🌙", move:"twinkle", c:"#e5386d", speed:620, wave:"sine",     bass:131, notes:[523,659,784,988,880,784,659,587]},
+  sakura: {e:"🌸🌸🦋🌷", move:"drop",    c:"#ff5c85", speed:460, wave:"sine",     bass:165, notes:[659,784,880,1047,988,880,784,659]},
+  sunset: {e:"🕊️💕☁️✨", move:"drift",  c:"#d9480f", speed:700, wave:"triangle", bass:110, notes:[440,554,659,784,740,659,554,494]},
+  spooky: {e:"👻🦇💀🎃", move:"drift",   c:"#9c2a6b", speed:360, wave:"triangle", bass:98, notes:[330,392,466,392,349,330,294,262]},
+  city:   {e:"🎆💖🚀✨", move:"rise",    c:"#d6336c", speed:320, wave:"triangle", bass:147, notes:[523,659,784,1047,988,880,784,659]},
+  candy:  {e:"🎈🍭🧁🍓", move:"rise",    c:"#c9184a", speed:390, wave:"sine",     bass:196, notes:[784,880,988,1047,988,880,784,659]}
 };
 let mood = MOOD.night, clicks = 0;
+let lighting = "night";
+function applyLighting() {
+  document.body.dataset.lighting = lighting;
+  $("theme").textContent = lighting === "night" ? "☀️ Light" : "🌙 Night";
+  $("theme").setAttribute("aria-label", lighting === "night" ? "Switch to light mood" : "Switch to night mood");
+}
+$("theme").onclick = () => { lighting = lighting === "night" ? "light" : "night"; applyLighting(); clickSurprise(); };
 function setMood(name) {
-  mood = MOOD[name];
+  mood = MOOD[name]; n = 0;
   const list = typeof Intl.Segmenter === "function" ? Array.from(new Intl.Segmenter().segment(mood.e), x => x.segment) : Array.from(mood.e);
   document.body.style.setProperty("--c", mood.c);
   const live = $("live"); live.innerHTML = name === "night" ? '<div class="shoot"></div>' : "";
@@ -307,6 +322,7 @@ function page(scene, actor, html, options = []) {
     box.insertAdjacentHTML("afterbegin", '<div class="ashok-question-note">💌 A little question from Ashok ♡</div>');
   }
   setMood(scene);
+  applyLighting();
   box.className = ""; $("flash").className = ""; void box.offsetWidth;
   box.className = ["pop","a1","a2","a3","a4"][clicks++ % 5]; $("flash").className = "go";
   options.forEach(([label, fn, cls]) => {
@@ -499,9 +515,16 @@ function playMusic() {
   (function next() {
     if (audio.state === "running") {
       const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
-      o.type = mood.wave; o.frequency.value = mood.notes[n++ % mood.notes.length];
-      g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.001, t + .8);
-      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + .8);
+      const step = n++ % mood.notes.length;
+      o.type = mood.wave; o.frequency.value = mood.notes[step];
+      g.gain.setValueAtTime(.045, t); g.gain.exponentialRampToValueAtTime(.001, t + .75);
+      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + .75);
+      if (step % 4 === 0) {
+        const bass = audio.createOscillator(), bg = audio.createGain();
+        bass.type = "sine"; bass.frequency.value = mood.bass;
+        bg.gain.setValueAtTime(.018, t); bg.gain.exponentialRampToValueAtTime(.001, t + 1.25);
+        bass.connect(bg); bg.connect(audio.destination); bass.start(t); bass.stop(t + 1.25);
+      }
     }
     setTimeout(next, mood.speed);
   })();
