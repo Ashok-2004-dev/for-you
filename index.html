@@ -187,6 +187,16 @@ button.main:hover{transform:translateY(-2px);box-shadow:0 0 26px #ff83adbb,0 8px
 .paw-trail{margin-top:8px;font-size:1.2rem;letter-spacing:.4em;animation:pawDance 2s ease-in-out infinite}
 @keyframes helloBounce{50%{transform:translateY(-4px) scale(1.025)}}@keyframes pawDance{50%{transform:translateX(7px) rotate(-3deg)}}
 
+
+/* Brighter romantic colour lights */
+body:after{background:radial-gradient(circle at 12% 18%,#ff62b744,transparent 24%),radial-gradient(circle at 88% 20%,#7c5cff44,transparent 25%),radial-gradient(circle at 75% 82%,#39d9ff30,transparent 25%),radial-gradient(circle at 20% 78%,#ffcf4a30,transparent 24%),radial-gradient(circle at 52% 48%,#ff8de52b,transparent 32%);filter:blur(22px);animation:colourLights 7s ease-in-out infinite alternate}
+@keyframes colourLights{0%{transform:translate3d(-1%,1%,0) scale(1);filter:blur(18px) hue-rotate(0deg)}100%{transform:translate3d(2%,-2%,0) scale(1.12);filter:blur(26px) hue-rotate(35deg)}}
+.cinema-intro{background:radial-gradient(ellipse at 15% 15%,#ffe7a8 0%,transparent 32%),radial-gradient(ellipse at 88% 18%,#b8a2ff 0%,transparent 35%),radial-gradient(ellipse at 50% 100%,#ff9ec8 0%,transparent 48%),linear-gradient(135deg,#fff0f7,#e9ddff 52%,#d9f5ff)}
+.cinema-light{mix-blend-mode:screen;opacity:.78}
+.whiskers-intro{background:radial-gradient(circle at 10% 10%,#fff0a8,transparent 32%),radial-gradient(circle at 90% 80%,#b9a6ff,transparent 36%),linear-gradient(135deg,#fff5fa,#ffe0ed 55%,#e6e0ff);box-shadow:0 10px 28px #a45bba33,0 0 24px #f4a1d766}
+.whiskers-bubble{background:linear-gradient(110deg,#ffe5f0,#e9e1ff,#ddf6ff);color:#933eaa}
+@media(prefers-reduced-motion:reduce){body:after{animation:none}}
+
 </style>
 </head>
 <body>
@@ -350,7 +360,7 @@ function speakIntroBoy(words) {
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const line = new SpeechSynthesisUtterance(speechFriendlyName(words));
-  line.rate = 1.05; line.pitch = 1.02; line.volume = 1;
+  line.rate = 1.14; line.pitch = 1.04; line.volume = 1;
   const voice = bestNaturalEnglishVoice(false);
   if (voice) { line.voice = voice; line.lang = voice.lang; }
   else line.lang = "en-US";
@@ -385,7 +395,7 @@ const hello = () => {
     [["Okay, Whiskers 😂", () => { rain(["💖","🐾","✨","🌸"]); q1(); }, "main"], ["Need help? 🐱", openCatAssistant]]);
   if (!assistantIntroduced) {
     assistantIntroduced = true;
-    speakAsWhiskers(`Hiii, ${her}! I'm Whiskers, your tiny guide. He made this just for you… and told me not to spill the secrets. Hehe!`);
+    speakAsWhiskers(`Hiii, ${her}! I'm Whiskers, Ashok's little assistant. I'm here to guide you, make you smile, and sprinkle a little love along the way. Ready? Hehe!`);
   }
 };
 const q1 = () => ask("sunset", girl, `${her}, be honest. You're cute because...? 😏`,
@@ -500,7 +510,7 @@ function speakAsWhiskers(words) {
   window.speechSynthesis.cancel();
   const clean = words.replace(/🐾|♡/g, "").replace(/\s+/g, " ").trim().slice(0, 360);
   const utterance = new SpeechSynthesisUtterance(clean);
-  utterance.rate = 1.08; utterance.pitch = 1.08; utterance.volume = 0.92;
+  utterance.rate = 1.16; utterance.pitch = 1.09; utterance.volume = 0.96;
   whiskersVoice = chooseWhiskersVoice();
   if (whiskersVoice) utterance.voice = whiskersVoice;
   utterance.lang = whiskersVoice?.lang || "en-US";
