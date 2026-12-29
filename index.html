@@ -418,7 +418,7 @@ const hello = () => {
     [["Aww, let’s go! 💗", () => { rain(["💖","🐾","✨","🌸"]); q1(); }, "main"], ["Need help? 🐱", openCatAssistant]]);
   if (!assistantIntroduced) {
     assistantIntroduced = true;
-    speakAsWhiskers(`Meow! I'm Whiskers, Ashok's little assistant. Here's my human! I'll guide you and make you smile. Let's go!`);
+    speakAsWhiskers(`Meowww! A special little welcome to you, ${her}! I'm Whiskers, Ashok's tiny assistant. He asked me to give you the warmest hello and a sprinkle of happiness. I'm so happy you're here! Let's make this moment magical!`);
   }
 };
 const q1 = () => ask("sunset", girl, `${her}, be honest. You're cute because...? 😏`,
@@ -533,7 +533,7 @@ function speakAsWhiskers(words) {
   window.speechSynthesis.cancel();
   const clean = words.replace(/🐾|♡/g, "").replace(/\s+/g, " ").trim().slice(0, 360);
   const utterance = new SpeechSynthesisUtterance(clean);
-  utterance.rate = 1.16; utterance.pitch = 1.09; utterance.volume = 0.96;
+  utterance.rate = 1.08; utterance.pitch = 1.14; utterance.volume = 0.96;
   whiskersVoice = chooseWhiskersVoice();
   if (whiskersVoice) utterance.voice = whiskersVoice;
   utterance.lang = whiskersVoice?.lang || "en-US";
