@@ -114,6 +114,27 @@ input{min-height:46px}
 .letter-fly-open{animation:letterFlyOpen .95s cubic-bezier(.2,.85,.2,1) forwards!important;pointer-events:none}.letter-fly-open .letter-flap{transform:rotateX(180deg)}.letter-fly-open .letter-paper{transform:translateY(-95px) scale(1.12) rotate(-5deg)}.letter-fly-open .letter-seal{opacity:0;transition:opacity .2s}
 @keyframes letterFlyOpen{0%{transform:translateY(0) scale(1) rotate(0)}45%{transform:translateY(-25px) scale(1.1) rotate(5deg)}100%{transform:translate(120vw,-110vh) scale(.35) rotate(30deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.letter-stage:before,.letter-stage:after,.letter-envelope,.letter-orbit,.letter-glow{animation:none}.letter-fly-open{animation:none!important;opacity:0;transition:opacity .3s}}
+/* Cinematic mail arrival */
+.cinema-intro{position:relative;isolation:isolate;overflow:hidden;padding:18px 10px 14px;border-radius:24px;background:radial-gradient(ellipse at 50% 35%,#fff8f1 0%,#ffd9e8 42%,#c9b6ff 100%);box-shadow:inset 0 0 55px #fff9,0 14px 40px #8b4a7c22}
+.cinema-intro:before{content:'';position:absolute;z-index:-1;inset:-60%;background:conic-gradient(from 0deg,transparent 0 18%,#fff9 22%,transparent 29% 55%,#ffb9d855 60%,transparent 68%);animation:cinemaSpin 18s linear infinite}
+@keyframes cinemaSpin{to{transform:rotate(360deg)}}
+.cinema-stars{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#fff9 1px,transparent 2px);background-size:53px 53px,31px 31px;background-position:0 0,15px 18px;animation:starDrift 12s linear infinite;opacity:.8}
+@keyframes starDrift{to{background-position:53px 106px,77px 80px}}
+.cinema-light{position:absolute;z-index:-1;width:180px;height:180px;border-radius:50%;filter:blur(35px);opacity:.6;animation:lightPulse 3s ease-in-out infinite alternate}.light-a{left:-65px;top:70px;background:#ff8fba}.light-b{right:-65px;top:120px;background:#a78bfa;animation-delay:1.2s}@keyframes lightPulse{to{transform:scale(1.35);opacity:.9}}
+.intro-label{display:inline-block;padding:7px 13px;border:1px solid #fff;background:#ffffffa8;border-radius:30px;color:#8e3e6d;font-size:.65rem;font-weight:900;letter-spacing:.15em}
+.delivery-boy{position:relative;width:170px;height:142px;margin:15px auto 3px;display:grid;place-items:center;animation:boyArrive 1.2s cubic-bezier(.2,.8,.2,1) both}
+.delivery-character{position:relative;z-index:2;width:125px;filter:drop-shadow(0 8px 10px #75456c44);animation:boyBob 2.2s ease-in-out infinite}.delivery-character svg{width:100%;height:auto}
+.delivery-halo{position:absolute;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#fff9 0%,#fff3 48%,transparent 70%);box-shadow:0 0 35px #fff9;animation:haloBeat 2s ease-in-out infinite}
+.delivery-bag{position:absolute;z-index:3;right:4px;bottom:12px;font-size:2.25rem;transform:rotate(13deg);filter:drop-shadow(0 4px 4px #75456c44);animation:bagWiggle 1.8s ease-in-out infinite}
+.delivery-trail{position:absolute;left:-8px;top:22px;color:#fff;font-size:1.3rem;letter-spacing:.2em;animation:trailFloat 2s ease-in-out infinite}
+@keyframes boyArrive{from{opacity:0;transform:translateX(-70px) scale(.7)}to{opacity:1;transform:translateX(0) scale(1)}}@keyframes boyBob{50%{transform:translateY(-6px) rotate(2deg)}}@keyframes haloBeat{50%{transform:scale(1.12);opacity:.7}}@keyframes bagWiggle{50%{transform:rotate(-5deg) translateY(-5px)}}@keyframes trailFloat{50%{transform:translateY(-9px);opacity:.6}}
+.cinema-title{margin:8px 0 3px;color:#77365e;font-size:clamp(1.5rem,6vw,2rem);line-height:1.12;text-shadow:0 2px 15px #fff}.cinema-title em{font-style:normal;color:#d64f87}.cinema-subtitle{margin:5px 0 14px;color:#84516f;font-size:.88rem}
+.mail-card{position:relative;width:min(235px,72vw);margin:0 auto;padding:13px 12px 12px;border:1px solid #fff;border-radius:16px;background:linear-gradient(145deg,#fffdf9,#ffe2ed);box-shadow:0 12px 25px #8e4a7733,inset 0 0 0 4px #fff9;cursor:pointer;touch-action:manipulation;transition:transform .25s,box-shadow .25s}
+.mail-card:hover,.mail-card:focus-visible{transform:translateY(-5px) scale(1.035);box-shadow:0 18px 34px #8e4a7755;outline:2px solid #fff;outline-offset:4px}
+.mail-card-top,.mail-card-bottom{font-size:.62rem;font-weight:900;letter-spacing:.18em;color:#a34d76}.mail-card-icon{font-size:2.5rem;line-height:1.25;filter:drop-shadow(0 4px 4px #d78aa655)}.mail-card-seal{position:absolute;right:13px;top:35px;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#ffe5a3,#d99a39);color:#fff;font-family:Georgia,serif;font-weight:bold;box-shadow:0 2px 8px #a66b3a66}
+.cinema-hint{margin:12px 0 0;color:#80506d;font-size:.76rem}
+.mail-launched{animation:mailBurst 1.05s cubic-bezier(.2,.8,.2,1) forwards;pointer-events:none}@keyframes mailBurst{0%{transform:scale(1) rotate(0);opacity:1}35%{transform:scale(1.18) rotate(-7deg);box-shadow:0 0 45px #fff}100%{transform:translateY(-115vh) scale(.15) rotate(28deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cinema-intro:before,.cinema-stars,.cinema-light,.delivery-boy,.delivery-character,.delivery-halo,.delivery-bag,.delivery-trail{animation:none}.mail-launched{animation:none;opacity:0;transition:opacity .25s}}
 </style>
 </head>
 <body>
@@ -230,19 +251,19 @@ function ask(scene, actor, question, choices, next) {
 
 /* ---------- the story ---------- */
 function start() {
-  page("night", cat, `<div class="letter-stage"><div class="letter-eyebrow">A LITTLE DELIVERY FROM ASHOK</div><div class="letter-orbit orbit-one">✦</div><div class="letter-orbit orbit-two">♡</div><div class="letter-glow"></div><div class="letter-envelope" id="ashokLetter" role="button" tabindex="0" aria-label="Open your letter from Ashok"><div class="letter-back"></div><div class="letter-paper"><span>FOR YOU</span><b>💌</b><small>with a little courage</small></div><div class="letter-flap"></div><div class="letter-seal">A</div><div class="letter-sparkle">✧</div></div><h1 class="letter-title">Psst… you’ve got mail! 💗</h1><p class="letter-hint">A tiny letter is waiting just for you.</p><p class="letter-whisper">Hover over the letter… or tap it to hear Whiskers. 🐾</p><div class="letter-byline">sealed with love by <strong>Ashok</strong></div></div>`, []);
+  page("night", boy(), `<div class="cinema-intro"><div class="cinema-stars"></div><div class="cinema-light light-a"></div><div class="cinema-light light-b"></div><div class="intro-label">SPECIAL DELIVERY · JUST FOR YOU</div><div class="delivery-boy"><div class="delivery-halo"></div><div class="delivery-character">${boy()}</div><div class="delivery-bag">✉️</div><div class="delivery-trail">✦　♡　✧</div></div><h1 class="cinema-title">A little something…<br><em>from Ashok</em> 💌</h1><p class="cinema-subtitle">Hand-delivered with a heartbeat.</p><div class="mail-card" id="ashokLetter" role="button" tabindex="0" aria-label="Open Ashok’s letter"><div class="mail-card-top">TO SOMEONE SPECIAL</div><div class="mail-card-icon">💌</div><div class="mail-card-bottom">OPEN MY LETTER</div><div class="mail-card-seal">A</div></div><p class="cinema-hint">Tap the letter · Whiskers has a secret 🐾</p></div>`, []);
   const letter = $("ashokLetter");
-  const whisper = () => speakAsWhiskers("Mew mew! You got a letter from Ashok! It is just for you. Tap the little envelope and let me open it!");
+  const whisper = () => speakAsWhiskers("Psst… you got a letter from Ashok. He picked this one just for you. Open it, cutie.");
   letter.addEventListener("mouseenter", whisper); letter.addEventListener("focus", whisper);
   let opened = false;
   const openLetter = () => {
-    if (opened) return; opened = true; letter.classList.add('letter-fly-open');
-    speakAsWhiskers("Yay! A special delivery from Ashok! Let’s see what he wrote.");
+    if (opened) return; opened = true; letter.classList.add('mail-launched');
+    speakAsWhiskers("A special delivery from Ashok. Open sesame!");
+    rain(['💗','✨','🌸','💌']);
     setTimeout(() => {
-      page("night", me(`A little hello from ${YOUR_NAME} 💗`),
-        `<div class="intro-kicker">A LITTLE SURPRISE, MADE WITH HEART</div><h1>Hey you… someone has a tiny secret for you ✨</h1><p>I am Whiskers, ${YOUR_NAME}’s very fluffy assistant. I have a message, a few giggles and one little surprise to deliver. 🐾</p><div class="maker-sign">♡ Made by <strong>${YOUR_NAME}</strong> · delivered with courage</div><p class="tiny-note">No long reading, promise. I’ll read the little notes to you. 🎀</p>`,
-        [["Meet your tiny guide 🐱", () => { playMusic(); askName(); }, "main"]]);
-    }, 1050);
+      page("night", me(`Hi, it’s Ashok 💗`), `<div class="intro-kicker">JUST A LITTLE NOTE</div><h1>Hey, you. ♡</h1><p>I made this tiny world to steal one smile from you.</p><p class="maker-sign">Stay a little? ✨</p>`,
+        [["Okay, show me 🥰", () => { playMusic(); askName(); }, "main"]]);
+    }, 1150);
   };
   letter.addEventListener("click", openLetter);
   letter.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLetter(); } });
@@ -357,25 +378,31 @@ document.addEventListener("click", () => {
   });
 });
 $("music").onclick = () => { muted = !muted; muted ? audio.suspend() : audio.resume(); $("music").textContent = muted ? "🔇" : "🔊"; };
-/* ---------- Whiskers reads the story aloud ---------- */
+/* ---------- Whiskers: gentle, natural narration ---------- */
 let whiskersVoiceOn = true;
 let whiskersVoice = null;
+function chooseWhiskersVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  const english = voices.filter(v => /^en(-|_)/i.test(v.lang));
+  return english.find(v => /samantha|aria|jenny|zira|female|natural/i.test(v.name)) || english.find(v => /en-US/i.test(v.lang)) || english[0] || null;
+}
 function speakAsWhiskers(words) {
   if (!whiskersVoiceOn || !("speechSynthesis" in window) || !words) return;
   window.speechSynthesis.cancel();
-  const clean = words.replace(/🐾|♡/g, "").slice(0, 850);
+  const clean = words.replace(/🐾|♡/g, "").replace(/\s+/g, " ").trim().slice(0, 360);
   const utterance = new SpeechSynthesisUtterance(clean);
-  utterance.rate = 0.96; utterance.pitch = 1.28; utterance.volume = 0.92;
-  const voices = window.speechSynthesis.getVoices();
-  whiskersVoice = voices.find(v => /^en(-|_)/i.test(v.lang) && /female|samantha|zira|aria|jenny|google.*english/i.test(v.name)) || voices.find(v => /^en(-|_)/i.test(v.lang)) || null;
+  utterance.rate = 0.94; utterance.pitch = 1.06; utterance.volume = 0.88;
+  whiskersVoice = chooseWhiskersVoice();
   if (whiskersVoice) utterance.voice = whiskersVoice;
+  utterance.lang = whiskersVoice?.lang || "en-US";
   window.speechSynthesis.speak(utterance);
 }
 $("voice").onclick = () => {
   whiskersVoiceOn = !whiskersVoiceOn;
   if (!whiskersVoiceOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
   $("voice").textContent = whiskersVoiceOn ? "🐱 Voice on" : "🔇 Voice off";
-  if (whiskersVoiceOn) speakAsWhiskers($("box").innerText.replace(/Whiskers, Ashok.s assistant.*$/s, "").trim());
+  if (whiskersVoiceOn) speakAsWhiskers("Hi, I’m Whiskers. Let’s make you smile.");
 }
 start();
 </script>
