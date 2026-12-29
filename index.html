@@ -349,16 +349,16 @@ function ask(scene, actor, question, choices, next) {
 
 /* ---------- the story ---------- */
 function start() {
-  page("night", boy(), `<div class="cinema-intro"><div class="cinema-stars"></div><div class="cinema-light light-a"></div><div class="cinema-light light-b"></div><div class="intro-label">A VERY SECRET DELIVERY</div><div class="delivery-boy"><div class="delivery-halo"></div><div class="delivery-character">${boy()}</div><div class="delivery-bag">✉️</div><div class="delivery-trail">✦　♡　✧</div></div><h1 class="cinema-title">Psst… someone has<br><em>a secret for you.</em> 💌</h1><p class="cinema-subtitle">A tiny mystery is waiting inside… curious yet? 👀</p><div class="mail-card" id="ashokLetter" role="button" tabindex="0" aria-label="Open Ashok’s letter"><div class="mail-card-top">PRIVATE · JUST FOR YOU</div><div class="mail-card-icon">💌</div><div class="mail-card-bottom">YOUR LETTER</div><div class="mail-card-seal">A</div></div><p class="cinema-hint">There’s more than one surprise in here… 🤫</p></div>`, []);
+  page("night", boy(), `<div class="cinema-intro"><div class="cinema-stars"></div><div class="cinema-light light-a"></div><div class="cinema-light light-b"></div><div class="intro-label">A LITTLE SURPRISE FOR YOU</div><div class="delivery-boy"><div class="delivery-halo"></div><div class="delivery-character">${boy()}</div><div class="delivery-bag">✉️</div><div class="delivery-trail">✦　♡　✧</div></div><h1 class="cinema-title">Hey you…<br><em>someone likes you.</em> 💌</h1><p class="cinema-subtitle">I made this little surprise to make you smile. 💗</p><div class="mail-card" id="ashokLetter" role="button" tabindex="0" aria-label="Open Ashok’s letter"><div class="mail-card-top">JUST FOR YOU · WITH A SMILE</div><div class="mail-card-icon">💌</div><div class="mail-card-bottom">YOUR LETTER</div><div class="mail-card-seal">A</div></div><p class="cinema-hint">Open it… I have a few questions for you. 🤭</p></div>`, []);
   const letter = $("ashokLetter");
   let opened = false;
   const openLetter = () => {
     if (opened) return; opened = true;
     letter.classList.add("mail-launched");
     rain(["💗","✨","🌸","💌","🫧"]);
-    speakIntroBoy("Okay… so, there's a little surprise waiting for you. Just follow along… and don't peek ahead. Ready?");
+    speakIntroBoy("Hey! I made this just for you. Follow along and have fun, okay?");
     setTimeout(() => {
-      page("sakura", "", `<div class="intro-kicker">OPENED WITH LOVE</div><h1>Hey, you. ♡</h1><p>A little world, a few secrets… and some surprises along the way.</p><p class="maker-sign">Psst… this is only the beginning. Keep going. 💌</p>`,
+      page("sakura", "", `<div class="intro-kicker">OPENED WITH LOVE</div><h1>Hey, you. ♡</h1><p>A little fun, a little flirting, and a few questions for you. 💗</p><p class="maker-sign">Let's have a little fun. Keep going… 💌</p>`,
         [["Okay, I'm listening 🥰", () => { playMusic(); askName(); }, "main"]]);
     }, 700);
   };
@@ -390,7 +390,7 @@ function speakIntroBoy(words) {
   window.speechSynthesis.speak(line);
 }
 function askName() {
-  page("candy", cat, `<h1>Psst... 🐱<br>Who's holding this phone?</h1><input id="nm" maxlength="20" placeholder="Type your name" autocomplete="off">`,
+  page("candy", cat, `<h1>Hey you! 🐱<br>What's your name?</h1><input id="nm" maxlength="20" placeholder="Type your name" autocomplete="off">`,
     [["That's me 🙋‍♀️", () => {
       her = $("nm").value.replace(/[<>&"]/g, "").trim();
       if (!her) return $("nm").focus();
@@ -414,11 +414,11 @@ function openCatAssistant() {
 }
 let assistantIntroduced = false;
 const hello = () => {
-  page("sakura", cat, `<div class="whiskers-intro"><div class="whiskers-bubble">MEOW! 💌</div><div class="whiskers-title">Hiii, ${her}! 💗</div><p>I'm Whiskers, Ashok's little assistant. 🐾</p><div class="assistant-maker"><img src="${PHOTO}" alt="A little hello from Ashok"><span>And this is my favourite human… Ashok! ♡</span></div><p>I'll guide you. You just keep smiling. 🤭</p><div class="paw-trail">🐾 ✨ 🐾</div></div>`,
+  page("sakura", cat, `<div class="whiskers-intro"><div class="whiskers-bubble">MEOW! 💌</div><div class="whiskers-title">Hey ${her}! 💗</div><p>I'm Whiskers, Ashok's tiny helper. 🐾</p><div class="assistant-maker"><img src="${PHOTO}" alt="A little hello from Ashok"><span>And this is my favourite human… Ashok! ♡</span></div><p>I'll ask the questions. You just be yourself. 🤭</p><div class="paw-trail">🐾 ✨ 🐾</div></div>`,
     [["Aww, let’s go! 💗", () => { rain(["💖","🐾","✨","🌸"]); q1(); }, "main"], ["Need help? 🐱", openCatAssistant]]);
   if (!assistantIntroduced) {
     assistantIntroduced = true;
-    speakAsWhiskers(`Meowww! A special little welcome to you, ${her}! I'm Whiskers, Ashok's tiny assistant. He asked me to give you the warmest hello and a sprinkle of happiness. I'm so happy you're here! Let's make this moment magical!`);
+    speakAsWhiskers(`Meowww, hi ${her}! Ashok made this little surprise for you. I hope it makes you smile. Ready to have some fun?`);
   }
 };
 const q1 = () => ask("sunset", girl, `${her}, be honest. You're cute because...? 😏`,
@@ -428,8 +428,14 @@ const q2 = () => page("spooky", skeleton, `<h1>💀 Mr. Bones has a flower for y
 const bones = line => { rain(["🌼","🦴"]); page("spooky", skeleton, `<h1>${line}</h1><p>"The real one is ${YOUR_NAME}. He has skin AND Wi-Fi."</p>`, [["Tell me more 👀", q3, "main"]]); };
 const q3 = () => ask("city", boy(), `${her}, pick your superpower 🦸‍♀️`,
   [["Read minds 🧠", `Uh oh. Then you know I'm thinking about ${"your smile"} 🫣`], ["Teleport ⚡", "Great. Teleport to the momo shop, 5 pm? 🥟"], ["Stop time ⏸️", "Perfect for a longer chat with you 😌"]], q4);
-const q4 = () => ask("candy", cat, `Important science, ${her} 🧪<br>Who texts first?`,
-  [["Me 😎", "Brave. I like it 🔥"], ["Him 🙄", "Noted. His thumbs are ready 📱"], ["The cat 🐱", "Meow. Accepted. I charge 1 fish 🐟"]], game);
+const q4 = () => ask("candy", cat, `Be honest, ${her}… who should text first? 📱`,
+  [["Me 😎", "Ooh, confident! I like that. 😏"], ["Him 🙄", "Ashok, you heard that. Pick up your phone! 😂"], ["The cat 🐱", "Meow! I accept fish and compliments. 🐟"]], q5);
+const q5 = () => ask("sunset", girl, `What's your perfect little date, ${her}? 💕`,
+  [["Momos and a walk 🥟", "Cute choice. Good food and good company. 😌"], ["Coffee and long talks ☕", "Careful… we might talk all night. 🤭"], ["Movies and snacks 🎬", "That sounds like a very good plan. 🍿"], ["Surprise me 🎁", "Ooh, someone likes a little mystery! 😉"]], q6);
+const q6 = () => ask("city", boy(), `Pick one… what makes you smile fastest? 😊`,
+  [["A sweet message 💌", "Then I hope this one made you smile. 💗"], ["A silly joke 😂", "Good! I have plenty of bad ones. 😭"], ["A cute surprise 🌷", "Well… look around. This is one! 🤭"]], q7);
+const q7 = () => ask("candy", cat, `Last fun question, ${her}… choose your nickname! 🐱`,
+  [["Sunshine ☀️", "A bright choice for a bright girl. 💛"], ["Princess 👑", "Okay, your highness. 😌"], ["Trouble 😈", "I knew you looked mischievous. 😂"], ["Cutie pie 🍓", "Sweet choice. Very fitting! 🥰"]], game);
 function game() {
   let n = 0;
   page("night", girl, `<h1>Catch 5 stars, ${her} ⭐</h1><p id="cnt">0 / 5</p><button id="star" style="width:auto;font-size:2rem">⭐</button>`);
@@ -455,7 +461,7 @@ function when() {
 const food = () => ask("candy", boy(), `Choose the date fuel, ${her} 😋`,
   [["Momos 🥟", "A person of taste! 🏆"], ["Coffee ☕", "Latte-ly I've been thinking of you ☕"], ["Ice cream 🍦", "Sweet. Like someone I know 😌"], ["Surprise me 🎁", "Challenge accepted 😎"]], ticket);
 const ticket = () => { rain(["🎉","💖","🌹"]); page("night", couple,
-  `<h1>🎟️ Official Date Ticket</h1><p><b>${her} + ${YOUR_NAME}</b></p><p>${answers.filter(a => a.startsWith("When")).join("").replace("When → ", "📅 ")}<br>${answers[answers.length - 1].split(" → ")[1]}</p><input id="msg" placeholder="A message for him (optional)">`,
+  `<h1>🎟️ Your cute little date plan</h1><p><b>${her} + ${YOUR_NAME}</b></p><p>${answers.filter(a => a.startsWith("When")).join("").replace("When → ", "📅 ")}<br>${answers[answers.length - 1].split(" → ")[1]}</p><input id="msg" placeholder="A message for him (optional)">`,
   [["Send to " + YOUR_NAME + " 💌", () => { if ($("msg").value) answers.push("Message → " + $("msg").value); finish(); }, "main"]]); };
 
 function finish() {
@@ -472,7 +478,7 @@ function finish() {
     }, "main"], ["Skip to the surprise ✨", finale]]);
 }
 function finale() {
-  page("night", `<div class="finale-portrait"><div class="finale-orbit">✦　♡　✦</div><img src="${PHOTO}" alt="Ashok"><span class="finale-heart">♡</span></div>`, `<div class="finale-card"><div class="intro-kicker">ONE LAST LITTLE SECRET</div><div class="finale-script">Just for you, ${her} 💗</div><h1>And now… meet the human behind the little surprise. 🌹</h1><p>I hope this made you smile. You deserve all the sweetest things. ✨</p><div class="maker-sign">With love and a shy smile,<br><strong>${YOUR_NAME}</strong> ♡</div><div class="finale-confetti">🌸 💖 ✨ 🦋 💫</div></div>`);
+  page("night", `<div class="finale-portrait"><div class="finale-orbit">✦　♡　✦</div><img src="${PHOTO}" alt="Ashok"><span class="finale-heart">♡</span></div>`, `<div class="finale-card"><div class="intro-kicker">ONE LAST THING</div><div class="finale-script">Just for you, ${her} 💗</div><h1>And now… meet the human behind the little surprise. 🌹</h1><p>I hope this made you smile. You deserve all the sweetest things. ✨</p><div class="maker-sign">With love and a shy smile,<br><strong>${YOUR_NAME}</strong> ♡</div><div class="finale-confetti">🌸 💖 ✨ 🦋 💫</div></div>`);
   rain(["🌹","✨","💖","🎆"]);
 }
 // sparkle burst wherever she taps
