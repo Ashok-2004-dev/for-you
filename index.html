@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1140">
-<meta name="description" content="A tiny animated romantic surprise, made with love by Ashok.">
-<title>A tiny mission from Ashok 💌</title>
+<meta name="description" content="A little interactive surprise full of sweet moments.">
+<title>A Little Secret for You 💌</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:ui-rounded,"Trebuchet MS",sans-serif;color:#2b1638;text-align:center;background:#1b1140;overflow-x:hidden}
@@ -159,6 +159,25 @@ input{min-height:46px}
 .cat-speech{padding:12px;border-radius:15px;background:#fff;color:#70435b}
 .cat-assistant-note{font-size:.78rem;color:#9b6280;margin-top:8px}
 @media(prefers-reduced-motion:reduce){.countdown-wrap span{animation:none}}
+/* Soft magical glow, floating petals and tiny anticipation moments */
+body:after{content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;background:radial-gradient(circle at 18% 24%,#ffb7d52b,transparent 28%),radial-gradient(circle at 82% 68%,#bda6ff2b,transparent 30%),radial-gradient(circle at 52% 92%,#fff0b51c,transparent 26%);filter:blur(18px);animation:ambientGlow 9s ease-in-out infinite alternate}
+@keyframes ambientGlow{to{transform:translate3d(2%, -2%,0) scale(1.08);opacity:.65}}
+#box{position:relative;z-index:1;animation:softAura 4s ease-in-out infinite alternate}
+@keyframes softAura{to{box-shadow:0 0 28px #ff9fca88,0 0 75px #b89aff55,0 16px 45px #0002}}
+.cinema-intro{animation:cinemaReveal .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cinemaReveal{from{opacity:0;transform:translateY(18px) scale(.96);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.mail-card{animation:mailHover 2.7s ease-in-out infinite,mailGlow 2s ease-in-out infinite alternate}
+@keyframes mailHover{50%{transform:translateY(-7px) rotate(1deg)}}
+@keyframes mailGlow{to{box-shadow:0 12px 35px #ed8ab766,0 0 28px #fff}}
+.mail-card-icon{animation:mailIcon 1.8s ease-in-out infinite}
+@keyframes mailIcon{50%{transform:scale(1.13) rotate(-7deg)}}
+.intro-kicker{animation:kickerPulse 2.4s ease-in-out infinite}
+@keyframes kickerPulse{50%{box-shadow:0 0 18px #ffb1d8;transform:translateY(-2px)}}
+#live span{filter:drop-shadow(0 0 7px #fff)}
+.spark{filter:drop-shadow(0 0 7px #ff9ecb)}
+button.main{box-shadow:0 0 16px #ff83ad66,0 4px 12px #b94e7b22}
+button.main:hover{transform:translateY(-2px);box-shadow:0 0 26px #ff83adbb,0 8px 18px #b94e7b33}
+@media(prefers-reduced-motion:reduce){body:after,#box,.cinema-intro,.mail-card,.mail-card-icon,.intro-kicker{animation:none}}
 /* Whiskers appears once, with a little animated hello */
 .whiskers-intro{position:relative;margin:4px auto 10px;padding:14px 12px 12px;border-radius:22px;background:linear-gradient(145deg,#fffdf9,#ffe0ed);border:1px solid #fff;box-shadow:0 10px 24px #9d4e7a22;overflow:hidden}
 .whiskers-intro:before{content:"♡";position:absolute;right:13px;top:10px;color:#ff8bb3;font-size:1.8rem;animation:heartBeat 1.2s infinite}
@@ -297,16 +316,16 @@ function ask(scene, actor, question, choices, next) {
 
 /* ---------- the story ---------- */
 function start() {
-  page("night", boy(), `<div class="cinema-intro"><div class="cinema-stars"></div><div class="cinema-light light-a"></div><div class="cinema-light light-b"></div><div class="intro-label">A PERSONAL DELIVERY · FROM ASHOK</div><div class="delivery-boy"><div class="delivery-halo"></div><div class="delivery-character">${boy()}</div><div class="delivery-bag">✉️</div><div class="delivery-trail">✦　♡　✧</div></div><h1 class="cinema-title">Psst… got a<br><em>little surprise.</em> 💌</h1><p class="cinema-subtitle">I made this for you. Go on, open it… I promise it’s not homework. 😌</p><div class="mail-card" id="ashokLetter" role="button" tabindex="0" aria-label="Open Ashok’s letter"><div class="mail-card-top">PRIVATE · JUST FOR YOU</div><div class="mail-card-icon">💌</div><div class="mail-card-bottom">YOUR LETTER</div><div class="mail-card-seal">A</div></div><p class="cinema-hint">Psst… it’s got your name written all over it 🤍</p></div>`, []);
+  page("night", boy(), `<div class="cinema-intro"><div class="cinema-stars"></div><div class="cinema-light light-a"></div><div class="cinema-light light-b"></div><div class="intro-label">A VERY SECRET DELIVERY</div><div class="delivery-boy"><div class="delivery-halo"></div><div class="delivery-character">${boy()}</div><div class="delivery-bag">✉️</div><div class="delivery-trail">✦　♡　✧</div></div><h1 class="cinema-title">Psst… someone has<br><em>a secret for you.</em> 💌</h1><p class="cinema-subtitle">A tiny mystery is waiting inside… curious yet? 👀</p><div class="mail-card" id="ashokLetter" role="button" tabindex="0" aria-label="Open Ashok’s letter"><div class="mail-card-top">PRIVATE · JUST FOR YOU</div><div class="mail-card-icon">💌</div><div class="mail-card-bottom">YOUR LETTER</div><div class="mail-card-seal">A</div></div><p class="cinema-hint">There’s more than one surprise in here… 🤫</p></div>`, []);
   const letter = $("ashokLetter");
   let opened = false;
   const openLetter = () => {
     if (opened) return; opened = true;
     letter.classList.add("mail-launched");
     rain(["💗","✨","🌸","💌","🫧"]);
-    speakIntroBoy("Okay, don't laugh… I made you a whole little website. So take a look, enjoy yourself, and try not to smile too much. No promises from me though.");
+    speakIntroBoy("Okay… so, there's a little surprise waiting for you. Just follow along… and don't peek ahead. Ready?");
     setTimeout(() => {
-      page("sakura", me("A little hello from Ashok 💗"), `<div class="tiny-maker-photo">${me("Ashok ♡")}</div><div class="intro-kicker">OPENED WITH LOVE</div><h1>Hey, you. ♡</h1><p>I made this little world just to make you smile.</p><p class="maker-sign">No big speech… just me, trying to make you grin. 💌</p>`,
+      page("sakura", me("A little hello from Ashok 💗"), `<div class="tiny-maker-photo">${me("Ashok ♡")}</div><div class="intro-kicker">OPENED WITH LOVE</div><h1>Hey, you. ♡</h1><p>A little world, a few secrets… and some surprises along the way.</p><p class="maker-sign">Psst… this is only the beginning. Keep going. 💌</p>`,
         [["Okay, I'm listening 🥰", () => { playMusic(); askName(); }, "main"]]);
     }, 700);
   };
@@ -331,7 +350,7 @@ function speakIntroBoy(words) {
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const line = new SpeechSynthesisUtterance(speechFriendlyName(words));
-  line.rate = 0.99; line.pitch = 1.02; line.volume = 1;
+  line.rate = 1.05; line.pitch = 1.02; line.volume = 1;
   const voice = bestNaturalEnglishVoice(false);
   if (voice) { line.voice = voice; line.lang = voice.lang; }
   else line.lang = "en-US";
@@ -347,8 +366,8 @@ function askName() {
 }
 function openCatAssistant() {
   const replies = [
-    ["What is this website?", "It's a little surprise Ashok made just for you. Tap the buttons, enjoy the tiny games, and follow the story. 💌"],
-    ["Who is Ashok?", "He's the sweet human who built this whole little world and sent you this letter. He asked me to make sure you smile. 🤭"],
+    ["What is this website?", "It's a little mystery made just for you. Tap along, enjoy the games, and see what happens next. 💌"],
+    ["Who is Ashok?", "That's a secret for now. I was only told to keep you smiling… and not spoil the surprises. 🤭"],
     ["How do I continue?", "Just tap the pink button at the bottom of each page. If a button looks shy, give it one little tap. 🐾"],
     ["Is my reply sent to Ashok?", "Nope! Your answers stay on this device. At the end, you can choose to copy your reply and share it yourself. 🔒"],
     ["I need a hint!", "No pressure, cutie. Pick whichever answer feels right. There are no wrong answers here. 🌷"],
@@ -362,11 +381,11 @@ function openCatAssistant() {
 }
 let assistantIntroduced = false;
 const hello = () => {
-  page("sakura", cat, `<div class="whiskers-intro"><div class="whiskers-bubble">MEOW! 💌</div><div class="whiskers-title">Hiii, ${her}! 💗</div><p>I'm Whiskers, Ashok's little assistant.</p><p>He made this just for you… and told me NOT to spill the secrets. 🤭</p><div class="paw-trail">🐾 ✨ 🐾</div></div>`,
+  page("sakura", cat, `<div class="whiskers-intro"><div class="whiskers-bubble">MEOW! 💌</div><div class="whiskers-title">Hiii, ${her}! 💗</div><p>I'm Whiskers, your tiny guide.</p><p>I've got a few secrets… but I'm not telling you yet. You'll have to keep going. 🤭</p><div class="paw-trail">🐾 ✨ 🐾</div></div>`,
     [["Okay, Whiskers 😂", () => { rain(["💖","🐾","✨","🌸"]); q1(); }, "main"], ["Need help? 🐱", openCatAssistant]]);
   if (!assistantIntroduced) {
     assistantIntroduced = true;
-    speakAsWhiskers(`Hiii, ${her}! I'm Whiskers, Ashok's little assistant. He made this just for you… and told me not to spill the secrets. Hehe!`);
+    speakAsWhiskers(`Hiii, ${her}! I'm Whiskers, your tiny guide. He made this just for you… and told me not to spill the secrets. Hehe!`);
   }
 };
 const q1 = () => ask("sunset", girl, `${her}, be honest. You're cute because...? 😏`,
@@ -407,7 +426,7 @@ const ticket = () => { rain(["🎉","💖","🌹"]); page("night", couple,
   [["Send to " + YOUR_NAME + " 💌", () => { if ($("msg").value) answers.push("Message → " + $("msg").value); finish(); }, "main"]]); };
 
 function finish() {
-  const ticketText = her + " replied to Ashok's surprise 💌\n" + answers.join("\n");
+  const ticketText = her + " replied to your little surprise 💌\n" + answers.join("\n");
   page("sakura", cat,
     `<h1>Your little reply is ready, ${her} 💌</h1><p>Nothing has been sent anywhere. Your choices stay on this device.</p><p>You can copy your little date note if you want to share it yourself.</p>`,
     [["Copy my reply 📋", async () => {
@@ -420,7 +439,7 @@ function finish() {
     }, "main"], ["Skip to the surprise ✨", finale]]);
 }
 function finale() {
-  page("night", me(`The human behind the paws — ${YOUR_NAME} 💗`), `<div class="intro-kicker">A LITTLE NOTE FROM ASHOK</div><h1>${her}, you made it all the way here 🌹</h1><p>I hope this tiny world made you smile. That was the whole mission. ✨</p><p class="maker-sign">With a shy smile, <strong>${YOUR_NAME}</strong> ♡</p>`);
+  page("night", me(`The human behind the paws — ${YOUR_NAME} 💗`), `<div class="intro-kicker">ONE LAST LITTLE SECRET</div><h1>${her}, you made it all the way here 🌹</h1><p>I hope this tiny world made you smile. That was the whole mission. ✨</p><p class="maker-sign">With a shy smile, <strong>${YOUR_NAME}</strong> ♡</p>`);
   rain(["🌹","✨","💖","🎆"]);
 }
 // sparkle burst wherever she taps
@@ -481,7 +500,7 @@ function speakAsWhiskers(words) {
   window.speechSynthesis.cancel();
   const clean = words.replace(/🐾|♡/g, "").replace(/\s+/g, " ").trim().slice(0, 360);
   const utterance = new SpeechSynthesisUtterance(clean);
-  utterance.rate = 0.94; utterance.pitch = 1.06; utterance.volume = 0.88;
+  utterance.rate = 1.08; utterance.pitch = 1.08; utterance.volume = 0.92;
   whiskersVoice = chooseWhiskersVoice();
   if (whiskersVoice) utterance.voice = whiskersVoice;
   utterance.lang = whiskersVoice?.lang || "en-US";
