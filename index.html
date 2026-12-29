@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1140">
+<meta name="description" content="A tiny animated romantic surprise, made with love by Ashok.">
 <title>A tiny mission from Ashok 💌</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -58,6 +60,23 @@ button{border-color:var(--c,#ff6f91)}
 button:active{transform:scale(.92)}
 .heart{position:fixed;pointer-events:none;z-index:6;font-size:44px;transform:translate(-50%,-50%);animation:bloom .9s ease-out forwards}
 @keyframes bloom{to{transform:translate(-50%,-180%) scale(2.2);opacity:0}}
+
+:root{color-scheme:light}
+body{min-height:100svh;overscroll-behavior-y:contain}
+main{padding:clamp(48px,8vh,84px) 16px max(22px,env(safe-area-inset-bottom));gap:0}
+#box{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffffb8;padding:clamp(20px,5vw,28px);max-width:420px}
+#box h1{letter-spacing:-.025em;font-size:clamp(1.25rem,5vw,1.55rem)}
+#box p{font-size:clamp(.96rem,3.6vw,1.05rem)}
+button{min-height:46px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #6b3cff;outline-offset:3px}
+input{min-height:46px}
+#actor{width:min(190px,48vw);max-height:26vh}
+.me{max-height:34vh}
+#music{min-height:42px;background:#ffffffed;box-shadow:0 4px 20px #0003}
+#live span{will-change:transform,opacity}
+@media(min-width:700px){main{justify-content:center;padding-top:70px}#actor{width:205px}#box{max-width:450px}}
+@media(max-height:650px){main{justify-content:center;padding-top:56px}#actor{width:125px;max-height:22vh}.me{width:min(42vw,160px);max-height:25vh}#box{padding:15px 16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -70,8 +89,6 @@ button:active{transform:scale(.92)}
 <script>
 // ===== EDIT THESE =====
 const YOUR_NAME = "Ashok";
-const YOUR_EMAIL = "2004.ashokacharya@gmail.com"; // answers arrive here
-const YOUR_WHATSAPP = "97577458410";              // backup way to reply
 // ======================
 const $ = id => document.getElementById(id);
 const answers = [];
@@ -126,7 +143,7 @@ const MOOD = {
 let mood = MOOD.night, clicks = 0;
 function setMood(name) {
   mood = MOOD[name];
-  const list = Array.from(new Intl.Segmenter().segment(mood.e), x => x.segment);
+  const list = typeof Intl.Segmenter === "function" ? Array.from(new Intl.Segmenter().segment(mood.e), x => x.segment) : Array.from(mood.e);
   document.body.style.setProperty("--c", mood.c);
   const live = $("live"); live.innerHTML = name === "night" ? '<div class="shoot"></div>' : "";
   for (let i = 0; i < 14; i++) {
@@ -220,21 +237,18 @@ const ticket = () => { rain(["🎉","💖","🌹"]); page("night", couple,
   [["Send to " + YOUR_NAME + " 💌", () => { if ($("msg").value) answers.push("Message → " + $("msg").value); finish(); }, "main"]]); };
 
 function finish() {
-  const text = her + " replied 💌\n" + answers.join("\n");
-  const whatsapp = () => location.href = "https://wa.me/" + YOUR_WHATSAPP + "?text=" + encodeURIComponent(text);
-  page("sakura", cat, `<h1>Sending... 🕊️</h1>`);
-  const stop = new AbortController(); setTimeout(() => stop.abort(), 10000);
-  fetch("https://formsubmit.co/ajax/" + YOUR_EMAIL, {
-    method: "POST", signal: stop.signal,
-    headers: {"Content-Type": "application/json", Accept: "application/json"},
-    body: JSON.stringify({_subject: her + " replied to your invite 💌", name: her, answers: answers.join("\n")})
-  }).then(r => r.json()).then(r => {
-    if (String(r.success) !== "true") throw 0;
-    rain(["💌","✨","🌸"]);
-    page("sunset", couple, `<h1>Delivered, ${her} 💌</h1><p>One last surprise...</p>`, [["Don't tap 🙊", finale, "main"]]);
-  }).catch(() => page("sakura", cat, `<h1>The pigeon got lost 🐦</h1><p>Send it on WhatsApp instead?</p>`, [["Open WhatsApp 💬", whatsapp, "main"]]));
+  const ticketText = her + " replied to Ashok's surprise 💌\n" + answers.join("\n");
+  page("sakura", cat,
+    `<h1>Your little reply is ready, ${her} 💌</h1><p>Nothing has been sent anywhere. Your choices stay on this device.</p><p>You can copy your little date note if you want to share it yourself.</p>`,
+    [["Copy my reply 📋", async () => {
+      try {
+        await navigator.clipboard.writeText(ticketText);
+        page("sunset", couple, `<h1>Copied with love 💖</h1><p>Your reply is on your clipboard. Share it only if you want to.</p>`, [["One last surprise ✨", finale, "main"]]);
+      } catch {
+        page("sunset", couple, `<h1>One last surprise 💖</h1><p>Clipboard access is not available here, but your surprise is still complete.</p>`, [["Reveal it ✨", finale, "main"]]);
+      }
+    }, "main"], ["Skip to the surprise ✨", finale]]);
 }
-
 function finale() {
   page("night", me(`✨ Yes, it's me, ${YOUR_NAME} ✨`), `<h1>${her}, you just made my day 🌹</h1><p>Handsome level: illegal 😎<br>Nervous level: also illegal 🙈</p><p><b>— ${YOUR_NAME}</b></p>`);
   rain(["🌹","✨","💖","🎆"]);
