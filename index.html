@@ -136,6 +136,24 @@ input{min-height:46px}
 .mail-launched{animation:mailBurst 1.05s cubic-bezier(.2,.8,.2,1) forwards;pointer-events:none}@keyframes mailBurst{0%{transform:scale(1) rotate(0);opacity:1}35%{transform:scale(1.18) rotate(-7deg);box-shadow:0 0 45px #fff}100%{transform:translateY(-115vh) scale(.15) rotate(28deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.cinema-intro:before,.cinema-stars,.cinema-light,.delivery-boy,.delivery-character,.delivery-halo,.delivery-bag,.delivery-trail{animation:none}.mail-launched{animation:none;opacity:0;transition:opacity .25s}}
 
+/* Three-second letter arrival and photo reveal */
+.countdown-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;margin:2px auto 12px;color:#8d4169}
+.countdown-wrap span{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#fff,#ffd5e5);border:2px solid #fff;box-shadow:0 0 22px #f58bb8;font-size:1.65rem;font-weight:900;animation:countBeat .8s ease-in-out infinite}
+.countdown-wrap small{font-size:.65rem;letter-spacing:.05em}
+@keyframes countBeat{50%{transform:scale(1.12)}}
+.photo-reveal{position:relative;margin:4px auto 12px;padding:12px 8px 18px;border-radius:22px;background:linear-gradient(135deg,#251443,#6b327b 48%,#ec8eb2);box-shadow:0 10px 28px #542b7655;overflow:hidden}
+.photo-reveal:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,#fff8 0 2px,transparent 3px),radial-gradient(circle at 85% 75%,#fff9 0 2px,transparent 3px);background-size:35px 35px;opacity:.6}
+.photo-chip{position:relative;display:inline-block;margin:0 auto 8px;padding:6px 10px;border-radius:20px;background:#fff2;color:#fff;font-size:.58rem;font-weight:900;letter-spacing:.12em}
+.photo-frame{position:relative;width:fit-content;margin:0 auto;padding:7px;border:1px solid #fff9;border-radius:145px 145px 28px 28px;background:linear-gradient(145deg,#ffe5a8,#fff,#f5a8ce);box-shadow:0 0 24px #ffe3a8aa}
+.photo-frame .ashok-portrait .me{width:min(48vw,185px);max-height:25vh;border:3px solid #fff;object-position:center 20%}
+.photo-frame .tag{font-size:.8rem;margin:8px 0 2px}
+.photo-stamp{position:absolute;right:7px;bottom:10px;transform:rotate(8deg);padding:7px 9px;border:1px dashed #ffe8a8;border-radius:12px;background:#281742dd;color:#ffe8a8;font-size:.58rem;font-weight:900;line-height:1.5}
+.cat-help-fab{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:10;width:auto;min-height:42px;padding:9px 14px;border:1px solid #fff;background:linear-gradient(135deg,#fff,#ffe0ed);color:#9d3265;box-shadow:0 5px 18px #2a103855;font-size:.78rem}
+.cat-assistant{padding:16px 12px;border-radius:20px;background:linear-gradient(145deg,#fffdf9,#ffe2ee);border:1px solid #fff;box-shadow:0 8px 20px #a84d7b22}
+.cat-assistant-head{font-size:1.2rem;font-weight:900;color:#a33166;margin-bottom:8px}
+.cat-speech{padding:12px;border-radius:15px;background:#fff;color:#70435b}
+.cat-assistant-note{font-size:.78rem;color:#9b6280;margin-top:8px}
+@media(prefers-reduced-motion:reduce){.countdown-wrap span{animation:none}}
 /* Whiskers appears once, with a little animated hello */
 .whiskers-intro{position:relative;margin:4px auto 10px;padding:14px 12px 12px;border-radius:22px;background:linear-gradient(145deg,#fffdf9,#ffe0ed);border:1px solid #fff;box-shadow:0 10px 24px #9d4e7a22;overflow:hidden}
 .whiskers-intro:before{content:"♡";position:absolute;right:13px;top:10px;color:#ff8bb3;font-size:1.8rem;animation:heartBeat 1.2s infinite}
@@ -238,6 +256,15 @@ function page(scene, actor, html, options = []) {
     const b = document.createElement("button");
     b.textContent = label; if (cls) b.className = cls; b.onclick = fn; box.appendChild(b);
   });
+  if (!html.includes('cinema-intro') && !html.includes('cat-assistant')) {
+    const help = document.createElement("button");
+    help.type = "button"; help.className = "cat-help-fab"; help.textContent = "🐱 Need help?";
+    help.setAttribute("aria-label", "Ask Whiskers for help");
+    help.onclick = openCatAssistant;
+    document.body.appendChild(help);
+  } else {
+    document.querySelectorAll(".cat-help-fab").forEach(el => el.remove());
+  }
 }
 function rain(list) {
   for (let i = 0; i < 14; i++) setTimeout(() => {
@@ -256,20 +283,39 @@ function ask(scene, actor, question, choices, next) {
 
 /* ---------- the story ---------- */
 function start() {
-  page("night", boy(), `<div class="cinema-intro"><div class="cinema-stars"></div><div class="cinema-light light-a"></div><div class="cinema-light light-b"></div><div class="intro-label">SPECIAL DELIVERY · JUST FOR YOU</div><div class="delivery-boy"><div class="delivery-halo"></div><div class="delivery-character">${boy()}</div><div class="delivery-bag">✉️</div><div class="delivery-trail">✦　♡　✧</div></div><h1 class="cinema-title">A little something…<br><em>from Ashok</em> 💌</h1><p class="cinema-subtitle">Hand-delivered with a heartbeat.</p><div class="mail-card" id="ashokLetter" role="button" tabindex="0" aria-label="Open Ashok’s letter"><div class="mail-card-top">TO SOMEONE SPECIAL</div><div class="mail-card-icon">💌</div><div class="mail-card-bottom">OPEN MY LETTER</div><div class="mail-card-seal">A</div></div><p class="cinema-hint">Tap the letter · Whiskers has a secret 🐾</p></div>`, []);
+  page("night", boy(), `<div class="cinema-intro"><div class="cinema-stars"></div><div class="cinema-light light-a"></div><div class="cinema-light light-b"></div><div class="intro-label">A PERSONAL DELIVERY · FROM ASHOK</div><div class="delivery-boy"><div class="delivery-halo"></div><div class="delivery-character">${boy()}</div><div class="delivery-bag">✉️</div><div class="delivery-trail">✦　♡　✧</div></div><h1 class="cinema-title">Hey… I have a<br><em>letter for you.</em> 💌</h1><p class="cinema-subtitle">Just for you. Open it when the little countdown ends. ♡</p><div class="countdown-wrap"><span id="letterCountdown">3</span><small>seconds until your letter arrives</small></div><div class="mail-card" id="ashokLetter" role="button" tabindex="0" aria-label="Open Ashok’s letter"><div class="mail-card-top">PRIVATE · JUST FOR YOU</div><div class="mail-card-icon">💌</div><div class="mail-card-bottom">YOUR LETTER</div><div class="mail-card-seal">A</div></div><p class="cinema-hint">A little something from me to you 🤍</p></div>`, []);
   const letter = $("ashokLetter");
-  // Whiskers saves her one and only introduction for after she learns the guest's name.
-  let opened = false;
+  let opened = false, remaining = 3;
+  const countdown = $("letterCountdown");
+  const timer = setInterval(() => {
+    if (opened) { clearInterval(timer); return; }
+    remaining -= 1;
+    if (countdown) countdown.textContent = remaining > 0 ? String(remaining) : "♡";
+    if (remaining <= 0) { clearInterval(timer); openLetter(); }
+  }, 1000);
   const openLetter = () => {
-    if (opened) return; opened = true; letter.classList.add('mail-launched');
-    rain(['💗','✨','🌸','💌']);
+    if (opened) return; opened = true; clearInterval(timer);
+    letter.classList.add("mail-launched");
+    rain(["💗","✨","🌸","💌","🫧"]);
+    speakIntroBoy("Hey… I have a letter for you. It's from me. I hope it makes you smile.");
     setTimeout(() => {
-      page("night", me(`Hi, it’s Ashok 💗`), `<div class="intro-kicker">JUST A LITTLE NOTE</div><h1>Hey, you. ♡</h1><p>I made this tiny world to steal one smile from you.</p><p class="maker-sign">Stay a little? ✨</p>`,
-        [["Okay, show me 🥰", () => { playMusic(); askName(); }, "main"]]);
-    }, 1150);
+      page("sakura", me("A little hello from Ashok 💗"), `<div class="photo-reveal"><span class="photo-chip">THE BOY BEHIND THIS LITTLE SURPRISE</span><div class="photo-frame">${me("Ashok · made with a smile ♡")}</div><div class="photo-stamp">✦ REAL HUMAN<br>♡ REAL FEELINGS</div></div><div class="intro-kicker">OPENED WITH LOVE</div><h1>Hey, you. ♡</h1><p>I made this little world just to make you smile.</p><p class="maker-sign">No big speech… just a letter, from me to you. 💌</p>`,
+        [["Okay, I'm listening 🥰", () => { playMusic(); askName(); }, "main"]]);
+    }, 950);
   };
   letter.addEventListener("click", openLetter);
   letter.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLetter(); } });
+}
+function speakIntroBoy(words) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const voices = window.speechSynthesis.getVoices();
+  const english = voices.filter(v => /^en(-|_)/i.test(v.lang));
+  const voice = english.find(v => /male|david|guy|ryan|daniel|alex|fred|tom/i.test(v.name)) || english.find(v => /en-US/i.test(v.lang)) || english[0];
+  const line = new SpeechSynthesisUtterance(words);
+  line.rate = 0.88; line.pitch = 0.88; line.volume = 0.9;
+  if (voice) { line.voice = voice; line.lang = voice.lang; }
+  window.speechSynthesis.speak(line);
 }
 function askName() {
   page("candy", cat, `<h1>Psst... 🐱<br>Who's holding this phone?</h1><input id="nm" maxlength="20" placeholder="Type your name" autocomplete="off">`,
@@ -279,10 +325,25 @@ function askName() {
       playMusic(); hello();
     }, "main"]]);
 }
+function openCatAssistant() {
+  const replies = [
+    ["What is this website?", "It's a little surprise Ashok made just for you. Tap the buttons, enjoy the tiny games, and follow the story. 💌"],
+    ["Who is Ashok?", "He's the sweet human who built this whole little world and sent you this letter. He asked me to make sure you smile. 🤭"],
+    ["How do I continue?", "Just tap the pink button at the bottom of each page. If a button looks shy, give it one little tap. 🐾"],
+    ["Is my reply sent to Ashok?", "Nope! Your answers stay on this device. At the end, you can choose to copy your reply and share it yourself. 🔒"],
+    ["I need a hint!", "No pressure, cutie. Pick whichever answer feels right. There are no wrong answers here. 🌷"],
+    ["Tell me a joke", "Why did the cat sit on the computer? It wanted to keep an eye on the mouse. 😹"]
+  ];
+  const choices = replies.map(([label, answer]) => [label, () => {
+    page("candy", cat, `<div class="cat-assistant"><div class="cat-assistant-head">🐱 Whiskers is here!</div><p class="cat-speech">${answer}</p><p class="cat-assistant-note">Anything else, human? ♡</p></div>`,
+      [["Ask another thing 💬", openCatAssistant, "main"], ["Back to the surprise ✨", () => { hello(); }, ""]]);
+  }]);
+  page("candy", cat, `<div class="cat-assistant"><div class="cat-assistant-head">🐾 Need a paw?</div><p>Hey ${her || "there"}! I'm Whiskers. Ask me anything about this little surprise.</p><div class="cat-assistant-note">Choose a question and I'll help you out. Meow! 💗</div></div>`, choices.concat([["Back to the surprise ✨", () => { if (her) hello(); else start(); }, "main"]]));
+}
 let assistantIntroduced = false;
 const hello = () => {
   page("sakura", cat, `<div class="whiskers-intro"><div class="whiskers-bubble">MEOW! 💌</div><div class="whiskers-title">Hiii, ${her}! 💗</div><p>I'm Whiskers, Ashok's little assistant.</p><p>He made this just for you… and told me NOT to spill the secrets. 🤭</p><div class="paw-trail">🐾 ✨ 🐾</div></div>`,
-    [["Okay, Whiskers 😂", () => { rain(["💖","🐾","✨","🌸"]); q1(); }, "main"]]);
+    [["Okay, Whiskers 😂", () => { rain(["💖","🐾","✨","🌸"]); q1(); }, "main"], ["Need help? 🐱", openCatAssistant]]);
   if (!assistantIntroduced) {
     assistantIntroduced = true;
     speakAsWhiskers(`Hiii, ${her}! I'm Whiskers, Ashok's little assistant. He made this just for you… and told me not to spill the secrets. Hehe!`);
