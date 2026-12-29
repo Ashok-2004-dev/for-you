@@ -297,14 +297,14 @@ function ask(scene, actor, question, choices, next) {
 
 /* ---------- the story ---------- */
 function start() {
-  page("night", boy(), `<div class="cinema-intro"><div class="cinema-stars"></div><div class="cinema-light light-a"></div><div class="cinema-light light-b"></div><div class="intro-label">A PERSONAL DELIVERY · FROM ASHOK</div><div class="delivery-boy"><div class="delivery-halo"></div><div class="delivery-character">${boy()}</div><div class="delivery-bag">✉️</div><div class="delivery-trail">✦　♡　✧</div></div><h1 class="cinema-title">Hey… I have a<br><em>letter for you.</em> 💌</h1><p class="cinema-subtitle">A little something from me. No rush… just tap the letter. ♡</p><div class="mail-card" id="ashokLetter" role="button" tabindex="0" aria-label="Open Ashok’s letter"><div class="mail-card-top">PRIVATE · JUST FOR YOU</div><div class="mail-card-icon">💌</div><div class="mail-card-bottom">YOUR LETTER</div><div class="mail-card-seal">A</div></div><p class="cinema-hint">Psst… it’s got your name written all over it 🤍</p></div>`, []);
+  page("night", boy(), `<div class="cinema-intro"><div class="cinema-stars"></div><div class="cinema-light light-a"></div><div class="cinema-light light-b"></div><div class="intro-label">A PERSONAL DELIVERY · FROM ASHOK</div><div class="delivery-boy"><div class="delivery-halo"></div><div class="delivery-character">${boy()}</div><div class="delivery-bag">✉️</div><div class="delivery-trail">✦　♡　✧</div></div><h1 class="cinema-title">Psst… got a<br><em>little surprise.</em> 💌</h1><p class="cinema-subtitle">I made this for you. Go on, open it… I promise it’s not homework. 😌</p><div class="mail-card" id="ashokLetter" role="button" tabindex="0" aria-label="Open Ashok’s letter"><div class="mail-card-top">PRIVATE · JUST FOR YOU</div><div class="mail-card-icon">💌</div><div class="mail-card-bottom">YOUR LETTER</div><div class="mail-card-seal">A</div></div><p class="cinema-hint">Psst… it’s got your name written all over it 🤍</p></div>`, []);
   const letter = $("ashokLetter");
   let opened = false;
   const openLetter = () => {
     if (opened) return; opened = true;
     letter.classList.add("mail-launched");
     rain(["💗","✨","🌸","💌","🫧"]);
-    speakIntroBoy("Hey… I have a letter for you. It's from me. I hope it makes you smile.");
+    speakIntroBoy("Okay, don't laugh… I made you a whole little website. So take a look, enjoy yourself, and try not to smile too much. No promises from me though.");
     setTimeout(() => {
       page("sakura", me("A little hello from Ashok 💗"), `<div class="tiny-maker-photo">${me("Ashok ♡")}</div><div class="intro-kicker">OPENED WITH LOVE</div><h1>Hey, you. ♡</h1><p>I made this little world just to make you smile.</p><p class="maker-sign">No big speech… just me, trying to make you grin. 💌</p>`,
         [["Okay, I'm listening 🥰", () => { playMusic(); askName(); }, "main"]]);
@@ -331,7 +331,7 @@ function speakIntroBoy(words) {
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const line = new SpeechSynthesisUtterance(speechFriendlyName(words));
-  line.rate = 0.96; line.pitch = 0.96; line.volume = 1;
+  line.rate = 0.99; line.pitch = 1.02; line.volume = 1;
   const voice = bestNaturalEnglishVoice(false);
   if (voice) { line.voice = voice; line.lang = voice.lang; }
   else line.lang = "en-US";
