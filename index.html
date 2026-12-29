@@ -282,12 +282,12 @@ const SCENES = {
 
 /* ---------- live layer: each scene has its own movement, colour and tune ---------- */
 const MOOD = {
-  night:  {e:"✨⭐💫🌙", move:"twinkle", c:"#e5386d", speed:620, wave:"sine",     bass:131, notes:[523,659,784,988,880,784,659,587]},
-  sakura: {e:"🌸🌸🦋🌷", move:"drop",    c:"#ff5c85", speed:460, wave:"sine",     bass:165, notes:[659,784,880,1047,988,880,784,659]},
-  sunset: {e:"🕊️💕☁️✨", move:"drift",  c:"#d9480f", speed:700, wave:"triangle", bass:110, notes:[440,554,659,784,740,659,554,494]},
-  spooky: {e:"👻🦇💀🎃", move:"drift",   c:"#9c2a6b", speed:360, wave:"triangle", bass:98, notes:[330,392,466,392,349,330,294,262]},
-  city:   {e:"🎆💖🚀✨", move:"rise",    c:"#d6336c", speed:320, wave:"triangle", bass:147, notes:[523,659,784,1047,988,880,784,659]},
-  candy:  {e:"🎈🍭🧁🍓", move:"rise",    c:"#c9184a", speed:390, wave:"sine",     bass:196, notes:[784,880,988,1047,988,880,784,659]}
+  night:  {e:"✨⭐💫🌙", move:"twinkle", c:"#e5386d", speed:620, wave:"sine",     bass:131, harmony:[392,440,494,523,494,440,392,349], notes:[523,659,784,988,880,784,659,587]},
+  sakura: {e:"🌸🌸🦋🌷", move:"drop",    c:"#ff5c85", speed:460, wave:"sine",     bass:165, harmony:[523,587,659,784,740,659,587,523], notes:[659,784,880,1047,988,880,784,659]},
+  sunset: {e:"🕊️💕☁️✨", move:"drift",  c:"#d9480f", speed:700, wave:"triangle", bass:110, harmony:[330,370,440,523,494,440,370,349], notes:[440,554,659,784,740,659,554,494]},
+  spooky: {e:"👻🦇💀🎃", move:"drift",   c:"#9c2a6b", speed:360, wave:"triangle", bass:98, harmony:[196,233,262,233,220,196,175,165], notes:[330,392,466,392,349,330,294,262]},
+  city:   {e:"🎆💖🚀✨", move:"rise",    c:"#d6336c", speed:320, wave:"triangle", bass:147, harmony:[392,440,523,659,587,523,440,392], notes:[523,659,784,1047,988,880,784,659]},
+  candy:  {e:"🎈🍭🧁🍓", move:"rise",    c:"#c9184a", speed:390, wave:"sine",     bass:196, harmony:[523,587,659,784,740,659,587,523], notes:[784,880,988,1047,988,880,784,659]}
 };
 let mood = MOOD.night, clicks = 0;
 let lighting = "night";
@@ -483,7 +483,7 @@ function finish() {
     [["Send my answers to Ashok on WhatsApp 💚", () => { window.location.href = whatsappUrl; }, "main"], ["One last surprise ✨", finale]]);
 }
 function finale() {
-  page("night", `<div class="finale-portrait"><div class="finale-orbit">✦　♡　✦</div><img src="${PHOTO}" alt="Ashok"><span class="finale-heart">♡</span></div>`, `<div class="finale-card"><div class="intro-kicker">ONE LAST THING</div><div class="finale-script">Just for you, ${her} 💗</div><h1>And now… meet the human behind the little surprise. 🌹</h1><p>I hope this made you smile. You deserve all the sweetest things. ✨</p><div class="maker-sign">With love and a shy smile,<br><strong>${YOUR_NAME}</strong> ♡</div><div class="finale-confetti">🌸 💖 ✨ 🦋 💫</div></div>`);
+  page("night", `<div class="finale-portrait"><div class="finale-orbit">✦　♡　✦</div><img src="${PHOTO}" alt="Ashok"><span class="finale-heart">♡</span></div>`, `<div class="finale-card"><div class="intro-kicker">ONE LAST THING</div><div class="finale-script">Just for you, ${her} 💗</div><h1>And now… meet the human behind the little surprise. 🌹</h1><p>I hope this made you smile. You deserve all the sweetest things. ✨</p><p class="tiny-note">Whatever your answer, thank you for giving my little surprise a chance. Your smile is already a win. ♡</p><div class="maker-sign">With love and a shy smile,<br><strong>${YOUR_NAME}</strong> ♡</div><div class="finale-confetti">🌸 💖 ✨ 🦋 💫</div></div>`);
   rain(["🌹","✨","💖","🎆"]);
 }
 // sparkle burst wherever she taps
@@ -519,6 +519,10 @@ function playMusic() {
       o.type = mood.wave; o.frequency.value = mood.notes[step];
       g.gain.setValueAtTime(.045, t); g.gain.exponentialRampToValueAtTime(.001, t + .75);
       o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + .75);
+      const harmony = audio.createOscillator(), hg = audio.createGain();
+      harmony.type = "sine"; harmony.frequency.value = mood.harmony[step];
+      hg.gain.setValueAtTime(.012, t); hg.gain.exponentialRampToValueAtTime(.001, t + 1.05);
+      harmony.connect(hg); hg.connect(audio.destination); harmony.start(t); harmony.stop(t + 1.05);
       if (step % 4 === 0) {
         const bass = audio.createOscillator(), bg = audio.createGain();
         bass.type = "sine"; bass.frequency.value = mood.bass;
@@ -539,7 +543,7 @@ document.addEventListener("click", () => {
     o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + .25);
   });
 });
-$("music").onclick = () => { muted = !muted; muted ? audio.suspend() : audio.resume(); $("music").textContent = muted ? "🔇" : "🔊"; };
+$("music").onclick = () => { muted = !muted; muted ? audio.suspend() : audio.resume(); $("music").textContent = muted ? "🔇" : "🔊"; $("music").title = muted ? "Turn the music on" : "Turn the music off"; };
 /* ---------- Whiskers: gentle, natural narration ---------- */
 let whiskersVoiceOn = true;
 let whiskersVoice = null;
