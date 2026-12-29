@@ -135,6 +135,16 @@ input{min-height:46px}
 .cinema-hint{margin:12px 0 0;color:#80506d;font-size:.76rem}
 .mail-launched{animation:mailBurst 1.05s cubic-bezier(.2,.8,.2,1) forwards;pointer-events:none}@keyframes mailBurst{0%{transform:scale(1) rotate(0);opacity:1}35%{transform:scale(1.18) rotate(-7deg);box-shadow:0 0 45px #fff}100%{transform:translateY(-115vh) scale(.15) rotate(28deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.cinema-intro:before,.cinema-stars,.cinema-light,.delivery-boy,.delivery-character,.delivery-halo,.delivery-bag,.delivery-trail{animation:none}.mail-launched{animation:none;opacity:0;transition:opacity .25s}}
+
+/* Whiskers appears once, with a little animated hello */
+.whiskers-intro{position:relative;margin:4px auto 10px;padding:14px 12px 12px;border-radius:22px;background:linear-gradient(145deg,#fffdf9,#ffe0ed);border:1px solid #fff;box-shadow:0 10px 24px #9d4e7a22;overflow:hidden}
+.whiskers-intro:before{content:"♡";position:absolute;right:13px;top:10px;color:#ff8bb3;font-size:1.8rem;animation:heartBeat 1.2s infinite}
+.whiskers-bubble{display:inline-block;padding:6px 12px;border-radius:18px;background:#fff0f6;color:#bd4c7b;font-size:.68rem;font-weight:900;letter-spacing:.12em;animation:pop .55s both}
+.whiskers-title{margin:8px 0 5px;color:#a33166;font-size:1.35rem;font-weight:900;animation:helloBounce 1.8s ease-in-out infinite}
+.whiskers-intro p{margin:5px 0;color:#74445b;font-size:.92rem}
+.paw-trail{margin-top:8px;font-size:1.2rem;letter-spacing:.4em;animation:pawDance 2s ease-in-out infinite}
+@keyframes helloBounce{50%{transform:translateY(-4px) scale(1.025)}}@keyframes pawDance{50%{transform:translateX(7px) rotate(-3deg)}}
+
 </style>
 </head>
 <body>
@@ -228,11 +238,6 @@ function page(scene, actor, html, options = []) {
     const b = document.createElement("button");
     b.textContent = label; if (cls) b.className = cls; b.onclick = fn; box.appendChild(b);
   });
-  const spoken = box.innerText.replace(/\s+/g, " ").trim();
-  const guide = document.createElement("div"); guide.className = "cat-reader";
-  guide.innerHTML = `<div class="cat-reader-face">${cat}</div><div class="cat-reader-copy"><strong>Whiskers, Ashok’s assistant 🐾</strong><span>Mew! I’ll read this little moment to you. 💗</span></div>`;
-  box.appendChild(guide);
-  speakAsWhiskers(spoken);
 }
 function rain(list) {
   for (let i = 0; i < 14; i++) setTimeout(() => {
@@ -253,12 +258,10 @@ function ask(scene, actor, question, choices, next) {
 function start() {
   page("night", boy(), `<div class="cinema-intro"><div class="cinema-stars"></div><div class="cinema-light light-a"></div><div class="cinema-light light-b"></div><div class="intro-label">SPECIAL DELIVERY · JUST FOR YOU</div><div class="delivery-boy"><div class="delivery-halo"></div><div class="delivery-character">${boy()}</div><div class="delivery-bag">✉️</div><div class="delivery-trail">✦　♡　✧</div></div><h1 class="cinema-title">A little something…<br><em>from Ashok</em> 💌</h1><p class="cinema-subtitle">Hand-delivered with a heartbeat.</p><div class="mail-card" id="ashokLetter" role="button" tabindex="0" aria-label="Open Ashok’s letter"><div class="mail-card-top">TO SOMEONE SPECIAL</div><div class="mail-card-icon">💌</div><div class="mail-card-bottom">OPEN MY LETTER</div><div class="mail-card-seal">A</div></div><p class="cinema-hint">Tap the letter · Whiskers has a secret 🐾</p></div>`, []);
   const letter = $("ashokLetter");
-  const whisper = () => speakAsWhiskers("Psst… you got a letter from Ashok. He picked this one just for you. Open it, cutie.");
-  letter.addEventListener("mouseenter", whisper); letter.addEventListener("focus", whisper);
+  // Whiskers saves her one and only introduction for after she learns the guest's name.
   let opened = false;
   const openLetter = () => {
     if (opened) return; opened = true; letter.classList.add('mail-launched');
-    speakAsWhiskers("A special delivery from Ashok. Open sesame!");
     rain(['💗','✨','🌸','💌']);
     setTimeout(() => {
       page("night", me(`Hi, it’s Ashok 💗`), `<div class="intro-kicker">JUST A LITTLE NOTE</div><h1>Hey, you. ♡</h1><p>I made this tiny world to steal one smile from you.</p><p class="maker-sign">Stay a little? ✨</p>`,
@@ -276,8 +279,15 @@ function askName() {
       playMusic(); hello();
     }, "main"]]);
 }
-const hello = () => page("sakura", boy(), `<h1>Hi ${her}! 👋</h1><p>I'm delivery boy No.1. ${YOUR_NAME} paid me one momo to bring you this rose 🌹</p>`,
-  [["Aww, accept it 🌹", () => { rain(["🌹","🌸"]); q1(); }, "main"], ["Only one momo? 😂", () => page("sakura", boy(), `<h1>I know, ${her}. Worst salary ever 😭</h1>`, [["Take the rose 🌹", q1, "main"]])]]);
+let assistantIntroduced = false;
+const hello = () => {
+  page("sakura", cat, `<div class="whiskers-intro"><div class="whiskers-bubble">MEOW! 💌</div><div class="whiskers-title">Hiii, ${her}! 💗</div><p>I'm Whiskers, Ashok's little assistant.</p><p>He made this just for you… and told me NOT to spill the secrets. 🤭</p><div class="paw-trail">🐾 ✨ 🐾</div></div>`,
+    [["Okay, Whiskers 😂", () => { rain(["💖","🐾","✨","🌸"]); q1(); }, "main"]]);
+  if (!assistantIntroduced) {
+    assistantIntroduced = true;
+    speakAsWhiskers(`Hiii, ${her}! I'm Whiskers, Ashok's little assistant. He made this just for you… and told me not to spill the secrets. Hehe!`);
+  }
+};
 const q1 = () => ask("sunset", girl, `${her}, be honest. You're cute because...? 😏`,
   [["Born this way 💅", "Confidence! Dangerous for my heart 😵"], ["Who, me? 🙈", `Yes you, ${her}. Don't look behind 👀`], ["Good filter 📸", "Lies. I checked. Still cute 🕵️"]], q2);
 const q2 = () => page("spooky", skeleton, `<h1>💀 Mr. Bones has a flower for you, ${her}</h1><p>"I've waited 200 years to flirt. Do I have a chance?"</p>`,
@@ -402,7 +412,7 @@ $("voice").onclick = () => {
   whiskersVoiceOn = !whiskersVoiceOn;
   if (!whiskersVoiceOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
   $("voice").textContent = whiskersVoiceOn ? "🐱 Voice on" : "🔇 Voice off";
-  if (whiskersVoiceOn) speakAsWhiskers("Hi, I’m Whiskers. Let’s make you smile.");
+  // Voice is only used for Whiskers' one-time introduction.
 }
 start();
 </script>
