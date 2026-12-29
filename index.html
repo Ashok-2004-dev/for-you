@@ -369,6 +369,7 @@ function game() {
   let n = 0;
   page("night", girl, `<h1>Catch 5 stars, ${her} ⭐</h1><p id="cnt">0 / 5</p><button id="star" style="width:auto;font-size:2rem">⭐</button>`);
   $("star").onclick = () => {
+    clickSurprise();
     const s = $("star"); $("cnt").textContent = ++n + " / 5";
     s.style.transform = `translate(${Math.random() * 200 - 100}px,${Math.random() * 40 - 10}px)`;
     if (n === 5) { rain(["⭐","✨"]); page("night", girl, `<h1>Wow ${her}, you caught stars ✨</h1><p>And maybe someone's attention too 😉</p>`, [["The big question 🥁", invite, "main"]]); }
