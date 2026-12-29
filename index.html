@@ -93,6 +93,27 @@ input{min-height:46px}
 .cat-reader-copy span{font-size:.78rem;line-height:1.25;color:#74445b}
 @media(max-width:380px){.cat-reader{gap:5px;padding:7px}.cat-reader-face{width:48px;flex-basis:48px}.cat-reader-face svg{width:48px}}
 @media(prefers-reduced-motion:reduce){.portrait-heart{animation:none}}
+/* Magical first-delivery envelope */
+.letter-stage{position:relative;isolation:isolate;overflow:hidden;padding:clamp(20px,5vw,30px) 8px 12px;border-radius:22px;background:radial-gradient(ellipse at 50% 28%,#fff8f0 0%,#ffe0edcc 34%,#e5caffaa 68%,#fff0 100%)}
+.letter-stage:before,.letter-stage:after{content:'';position:absolute;z-index:-1;inset:-45%;background:conic-gradient(from 0deg,transparent,#fff8,transparent,#ffc3dc55,transparent);animation:letterAura 13s linear infinite;pointer-events:none}
+.letter-stage:after{animation-direction:reverse;animation-duration:19s;filter:blur(18px)}
+@keyframes letterAura{to{transform:rotate(360deg)}}
+.letter-eyebrow{display:inline-block;padding:6px 12px;border:1px solid #efb5ce;border-radius:30px;background:#fff9;color:#a33b69;font-size:.66rem;font-weight:900;letter-spacing:.16em}
+.letter-envelope{position:relative;width:min(220px,62vw);height:145px;margin:30px auto 22px;cursor:pointer;perspective:800px;filter:drop-shadow(0 12px 18px #9a4c8060);animation:envelopeFloat 2.6s ease-in-out infinite;outline:none;touch-action:manipulation}
+.letter-envelope:focus-visible{outline:3px solid #9b55d5;outline-offset:8px;border-radius:14px}
+@keyframes envelopeFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-11px) rotate(2deg)}}
+.letter-back{position:absolute;inset:12px 0 0;border-radius:12px;background:linear-gradient(145deg,#ff9ebc,#e65f91);border:2px solid #fff4}
+.letter-paper{position:absolute;z-index:1;left:12%;top:-15px;width:76%;height:115px;border-radius:9px;background:linear-gradient(160deg,#fffdf7,#ffeaf1);border:1px solid #f7c5d7;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;color:#a13b69;box-shadow:0 4px 12px #77395b25;transition:transform .8s cubic-bezier(.2,.85,.25,1)}
+.letter-paper span{font-size:.62rem;font-weight:900;letter-spacing:.22em}.letter-paper b{font-size:2.2rem;line-height:1.1}.letter-paper small{font-size:.65rem;color:#98647a}
+.letter-flap{position:absolute;z-index:3;inset:12px 0 auto;height:82px;background:linear-gradient(145deg,#ffc0d2,#f078a1);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .55s ease;filter:drop-shadow(0 3px 2px #9d3e6725)}
+.letter-seal{position:absolute;z-index:4;left:50%;top:64px;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe8a8,#e9a43e 70%);border:2px solid #fff5;color:#fff;font-family:Georgia,serif;font-weight:bold;box-shadow:0 3px 9px #9c4b4866}
+.letter-sparkle{position:absolute;right:-10px;top:-18px;color:#b56bd5;font-size:2rem;animation:twinkle 1.2s infinite}
+.letter-orbit{position:absolute;color:#d77ca5;font-size:1.5rem;pointer-events:none;animation:orbitBob 2.5s ease-in-out infinite}.orbit-one{left:5%;top:35px}.orbit-two{right:5%;bottom:72px;animation-delay:.7s}@keyframes orbitBob{50%{transform:translateY(-12px) rotate(20deg)}}
+.letter-glow{position:absolute;z-index:-1;left:50%;top:90px;width:190px;height:125px;transform:translateX(-50%);background:#ff9fc8aa;filter:blur(42px);border-radius:50%;animation:glow 2.2s ease-in-out infinite}
+.letter-title{margin:8px 0 5px;color:#87365f;text-shadow:0 2px 12px #fff;font-size:clamp(1.25rem,5vw,1.6rem)}.letter-hint{margin:0;color:#76435f;font-size:.95rem}.letter-whisper{margin:10px 0 4px;color:#98647c;font-size:.78rem}.letter-byline{margin-top:12px;color:#a24a72;font-size:.75rem;letter-spacing:.04em}
+.letter-fly-open{animation:letterFlyOpen .95s cubic-bezier(.2,.85,.2,1) forwards!important;pointer-events:none}.letter-fly-open .letter-flap{transform:rotateX(180deg)}.letter-fly-open .letter-paper{transform:translateY(-95px) scale(1.12) rotate(-5deg)}.letter-fly-open .letter-seal{opacity:0;transition:opacity .2s}
+@keyframes letterFlyOpen{0%{transform:translateY(0) scale(1) rotate(0)}45%{transform:translateY(-25px) scale(1.1) rotate(5deg)}100%{transform:translate(120vw,-110vh) scale(.35) rotate(30deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.letter-stage:before,.letter-stage:after,.letter-envelope,.letter-orbit,.letter-glow{animation:none}.letter-fly-open{animation:none!important;opacity:0;transition:opacity .3s}}
 </style>
 </head>
 <body>
@@ -209,9 +230,22 @@ function ask(scene, actor, question, choices, next) {
 
 /* ---------- the story ---------- */
 function start() {
-  page("night", me(`A little hello from ${YOUR_NAME} 💗`),
-    `<div class="intro-kicker">A LITTLE SURPRISE, MADE WITH HEART</div><h1>Hey you… someone has a tiny secret for you ✨</h1><p>I am Whiskers, ${YOUR_NAME}’s very fluffy assistant. I have a message, a few giggles and one little surprise to deliver. 🐾</p><div class="maker-sign">♡ Made by <strong>${YOUR_NAME}</strong> · delivered with courage</div><p class="tiny-note">No long reading, promise. I’ll read the little notes to you. 🎀</p>`,
-    [["Meet your tiny guide 🐱", () => { playMusic(); askName(); }, "main"]]);
+  page("night", cat, `<div class="letter-stage"><div class="letter-eyebrow">A LITTLE DELIVERY FROM ASHOK</div><div class="letter-orbit orbit-one">✦</div><div class="letter-orbit orbit-two">♡</div><div class="letter-glow"></div><div class="letter-envelope" id="ashokLetter" role="button" tabindex="0" aria-label="Open your letter from Ashok"><div class="letter-back"></div><div class="letter-paper"><span>FOR YOU</span><b>💌</b><small>with a little courage</small></div><div class="letter-flap"></div><div class="letter-seal">A</div><div class="letter-sparkle">✧</div></div><h1 class="letter-title">Psst… you’ve got mail! 💗</h1><p class="letter-hint">A tiny letter is waiting just for you.</p><p class="letter-whisper">Hover over the letter… or tap it to hear Whiskers. 🐾</p><div class="letter-byline">sealed with love by <strong>Ashok</strong></div></div>`, []);
+  const letter = $("ashokLetter");
+  const whisper = () => speakAsWhiskers("Mew mew! You got a letter from Ashok! It is just for you. Tap the little envelope and let me open it!");
+  letter.addEventListener("mouseenter", whisper); letter.addEventListener("focus", whisper);
+  let opened = false;
+  const openLetter = () => {
+    if (opened) return; opened = true; letter.classList.add('letter-fly-open');
+    speakAsWhiskers("Yay! A special delivery from Ashok! Let’s see what he wrote.");
+    setTimeout(() => {
+      page("night", me(`A little hello from ${YOUR_NAME} 💗`),
+        `<div class="intro-kicker">A LITTLE SURPRISE, MADE WITH HEART</div><h1>Hey you… someone has a tiny secret for you ✨</h1><p>I am Whiskers, ${YOUR_NAME}’s very fluffy assistant. I have a message, a few giggles and one little surprise to deliver. 🐾</p><div class="maker-sign">♡ Made by <strong>${YOUR_NAME}</strong> · delivered with courage</div><p class="tiny-note">No long reading, promise. I’ll read the little notes to you. 🎀</p>`,
+        [["Meet your tiny guide 🐱", () => { playMusic(); askName(); }, "main"]]);
+    }, 1050);
+  };
+  letter.addEventListener("click", openLetter);
+  letter.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLetter(); } });
 }
 function askName() {
   page("candy", cat, `<h1>Psst... 🐱<br>Who's holding this phone?</h1><input id="nm" maxlength="20" placeholder="Type your name" autocomplete="off">`,
