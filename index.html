@@ -57,6 +57,13 @@ button.main{animation:shine 1.5s ease-in-out infinite}
 @keyframes a4{from{transform:scale(0) rotate(-360deg)}}
 button.main,button.main:active{background:var(--c,#ff5c85);border-color:var(--c,#ff5c85)}
 button{border-color:var(--c,#ff6f91)}
+.ashok-question-note{display:inline-block;margin:0 auto 12px;padding:7px 13px;border:1px solid #ff9bc9;border-radius:999px;background:linear-gradient(110deg,#fff0f7,#f0eaff,#e8faff);color:#a13b79;font-size:.76rem;font-weight:900;letter-spacing:.02em;box-shadow:0 0 12px #ff8acb88,0 0 25px #a68aff55;animation:noteGlow 2s ease-in-out infinite}
+@keyframes noteGlow{50%{box-shadow:0 0 20px #ff8acbcc,0 0 38px #a68aff88}}
+button{transition:transform .18s ease,box-shadow .25s ease,filter .25s ease}
+button:hover{transform:translateY(-2px) scale(1.015);filter:brightness(1.06);box-shadow:0 0 12px #ff83bd,0 0 26px #b99aff99,0 5px 14px #8c4a8b33}
+button:focus-visible{outline:3px solid #a66bff;outline-offset:3px}
+button.main{box-shadow:0 0 12px #ff75ad88,0 0 25px #b58aff66}
+button.main:hover{box-shadow:0 0 20px #ff5caa,0 0 38px #a66bffbb}
 button:active{transform:scale(.92)}
 .heart{position:fixed;pointer-events:none;z-index:6;font-size:44px;transform:translate(-50%,-50%);animation:bloom .9s ease-out forwards}
 @keyframes bloom{to{transform:translate(-50%,-180%) scale(2.2);opacity:0}}
@@ -296,6 +303,9 @@ function page(scene, actor, html, options = []) {
   $("scene").innerHTML = SCENES[scene];
   const a = $("actor"); a.innerHTML = actor; a.classList.remove("enter"); void a.offsetWidth; a.classList.add("enter");
   const box = $("box"); box.innerHTML = html;
+  if (options.length && !html.includes("cat-assistant") && !html.includes("cinema-intro")) {
+    box.insertAdjacentHTML("afterbegin", '<div class="ashok-question-note">💌 A little question from Ashok ♡</div>');
+  }
   setMood(scene);
   box.className = ""; $("flash").className = ""; void box.offsetWidth;
   box.className = ["pop","a1","a2","a3","a4"][clicks++ % 5]; $("flash").className = "go";
@@ -348,7 +358,7 @@ function start() {
     rain(["💗","✨","🌸","💌","🫧"]);
     speakIntroBoy("Okay… so, there's a little surprise waiting for you. Just follow along… and don't peek ahead. Ready?");
     setTimeout(() => {
-      page("sakura", me("A little hello from Ashok 💗"), `<div class="tiny-maker-photo">${me("Ashok ♡")}</div><div class="intro-kicker">OPENED WITH LOVE</div><h1>Hey, you. ♡</h1><p>A little world, a few secrets… and some surprises along the way.</p><p class="maker-sign">Psst… this is only the beginning. Keep going. 💌</p>`,
+      page("sakura", "", `<div class="intro-kicker">OPENED WITH LOVE</div><h1>Hey, you. ♡</h1><p>A little world, a few secrets… and some surprises along the way.</p><p class="maker-sign">Psst… this is only the beginning. Keep going. 💌</p>`,
         [["Okay, I'm listening 🥰", () => { playMusic(); askName(); }, "main"]]);
     }, 700);
   };
@@ -404,7 +414,7 @@ function openCatAssistant() {
 }
 let assistantIntroduced = false;
 const hello = () => {
-  page("sakura", cat, `<div class="whiskers-intro"><div class="whiskers-bubble">MEOW! 💌</div><div class="whiskers-title">Hiii, ${her}! 💗</div><p>I'm Whiskers, Ashok's little assistant. 🐾</p><div class="assistant-maker"><img src="${PHOTO}" alt="Ashok"><span>My human, Ashok ♡</span></div><p>I'm here to guide you, make you smile, and sprinkle a little love along the way. 🤭</p><div class="paw-trail">🐾 ✨ 🐾</div></div>`,
+  page("sakura", cat, `<div class="whiskers-intro"><div class="whiskers-bubble">MEOW! 💌</div><div class="whiskers-title">Hiii, ${her}! 💗</div><p>I'm Whiskers, Ashok's little assistant. 🐾</p><p>I'm here to guide you, make you smile, and sprinkle a little love along the way. 🤭</p><div class="paw-trail">🐾 ✨ 🐾</div></div>`,
     [["Okay, Whiskers 😂", () => { rain(["💖","🐾","✨","🌸"]); q1(); }, "main"], ["Need help? 🐱", openCatAssistant]]);
   if (!assistantIntroduced) {
     assistantIntroduced = true;
