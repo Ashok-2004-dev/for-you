@@ -414,8 +414,8 @@ function openCatAssistant() {
 }
 let assistantIntroduced = false;
 const hello = () => {
-  page("sakura", cat, `<div class="whiskers-intro"><div class="whiskers-bubble">MEOW! 💌</div><div class="whiskers-title">Hiii, ${her}! 💗</div><p>I'm Whiskers, Ashok's little assistant. 🐾</p><p>I'm here to guide you, make you smile, and sprinkle a little love along the way. 🤭</p><div class="paw-trail">🐾 ✨ 🐾</div></div>`,
-    [["Okay, Whiskers 😂", () => { rain(["💖","🐾","✨","🌸"]); q1(); }, "main"], ["Need help? 🐱", openCatAssistant]]);
+  page("sakura", cat, `<div class="whiskers-intro"><div class="whiskers-bubble">MEOW! 💌</div><div class="whiskers-title">Hiii, ${her}! 💗</div><p>I'm Whiskers, Ashok's little assistant. 🐾</p><div class="assistant-maker"><img src="${PHOTO}" alt="A little hello from Ashok"><span>And this is my favourite human… Ashok! ♡</span></div><p>I'll guide you. You just keep smiling. 🤭</p><div class="paw-trail">🐾 ✨ 🐾</div></div>`,
+    [["Aww, let’s go! 💗", () => { rain(["💖","🐾","✨","🌸"]); q1(); }, "main"], ["Need help? 🐱", openCatAssistant]]);
   if (!assistantIntroduced) {
     assistantIntroduced = true;
     speakAsWhiskers(`Meow! I'm Whiskers, Ashok's little assistant. Here's my human! I'll guide you and make you smile. Let's go!`);
