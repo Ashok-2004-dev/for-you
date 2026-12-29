@@ -358,7 +358,7 @@ function start() {
     rain(["💗","✨","🌸","💌","🫧"]);
     speakIntroBoy("Hey! I made this just for you. Follow along and have fun, okay?");
     setTimeout(() => {
-      page("sakura", "", `<div class="intro-kicker">OPENED WITH LOVE</div><h1>Hey, you. ♡</h1><p>A little fun, a little flirting, and a few questions for you. 💗</p><p class="maker-sign">Let's have a little fun. Keep going… 💌</p>`,
+      page("sakura", "", `<div class="intro-kicker">OPENED WITH LOVE</div><h1>Hey, you. ♡</h1><p>A little fun, a little flirting, and a few questions for you. 💗</p><p class="maker-sign">At the end, tap “Send my answers” to send your name and all your answers to Ashok on WhatsApp. Just press Send in WhatsApp. 💌</p>`,
         [["Okay, I'm listening 🥰", () => { playMusic(); askName(); }, "main"]]);
     }, 700);
   };
@@ -402,7 +402,7 @@ function openCatAssistant() {
     ["What is this website?", "It's a little mystery made just for you. Tap along, enjoy the games, and see what happens next. 💌"],
     ["Who is Ashok?", "That's a secret for now. I was only told to keep you smiling… and not spoil the surprises. 🤭"],
     ["How do I continue?", "Just tap the pink button at the bottom of each page. If a button looks shy, give it one little tap. 🐾"],
-    ["Is my reply sent to Ashok?", "Nope! Your answers stay on this device. At the end, you can choose to copy your reply and share it yourself. 🔒"],
+    ["How do I send my answers?", "At the end, tap the WhatsApp button. Your name and all your answers will be ready in a message to Ashok. Just tap Send in WhatsApp. 💗"],
     ["I need a hint!", "No pressure, cutie. Pick whichever answer feels right. There are no wrong answers here. 🌷"],
     ["Tell me a joke", "Why did the cat sit on the computer? It wanted to keep an eye on the mouse. 😹"]
   ];
@@ -421,21 +421,16 @@ const hello = () => {
     speakAsWhiskers(`Meowww, hi ${her}! Ashok made this little surprise for you. I hope it makes you smile. Ready to have some fun?`);
   }
 };
-const q1 = () => ask("sunset", girl, `${her}, be honest. You're cute because...? 😏`,
-  [["Born this way 💅", "Confidence! Dangerous for my heart 😵"], ["Who, me? 🙈", `Yes you, ${her}. Don't look behind 👀`], ["Good filter 📸", "Lies. I checked. Still cute 🕵️"]], q2);
-const q2 = () => page("spooky", skeleton, `<h1>💀 Mr. Bones has a flower for you, ${her}</h1><p>"I've waited 200 years to flirt. Do I have a chance?"</p>`,
-  [["You're bone-afide cute 🦴", () => bones("SKULL-ebrate! 🎉 ...but I'm only the wingman.")], ["Sorry, no body 💀", () => bones("Ouch. No body to cry with 😭")]]);
-const bones = line => { rain(["🌼","🦴"]); page("spooky", skeleton, `<h1>${line}</h1><p>"The real one is ${YOUR_NAME}. He has skin AND Wi-Fi."</p>`, [["Tell me more 👀", q3, "main"]]); };
-const q3 = () => ask("city", boy(), `${her}, pick your superpower 🦸‍♀️`,
-  [["Read minds 🧠", `Uh oh. Then you know I'm thinking about ${"your smile"} 🫣`], ["Teleport ⚡", "Great. Teleport to the momo shop, 5 pm? 🥟"], ["Stop time ⏸️", "Perfect for a longer chat with you 😌"]], q4);
+const q1 = () => ask("sunset", girl, `${her}, what\'s your biggest green flag? 😏`,
+  [["Good humour 😂", "Lucky for you, Ashok has jokes… quality not guaranteed. 🤭"], ["Loyalty 💗", "A lovely answer. That\'s the important stuff."], ["Someone who listens 👀", "Noted. Someone better pay attention then. 😉"]], q2);
+const q2 = () => ask("city", boy(), `If Ashok asked you out, what\'s your first thought? 👀`,
+  [["Finally! 😂", "Ohooo, someone was waiting? 🤭"], ["Let me think 😌", "Take your time… but don\'t keep him waiting forever. 😉"], ["What\'s the plan? 🍿", "Straight to business. We like that!"]], q3);
+const q3 = () => ask("candy", cat, `Choose your flirting style, ${her} 😚`,
+  [["Tease him 😈", "Poor Ashok… he\'s in danger. 😂"], ["Act shy 🙈", "Cute. But we know there\'s a cheeky side. 🤭"], ["Flirt back 💋", "Oh, confident! He better keep up. 😏"]], q4);
 const q4 = () => ask("candy", cat, `Be honest, ${her}… who should text first? 📱`,
   [["Me 😎", "Ooh, confident! I like that. 😏"], ["Him 🙄", "Ashok, you heard that. Pick up your phone! 😂"], ["The cat 🐱", "Meow! I accept fish and compliments. 🐟"]], q5);
-const q5 = () => ask("sunset", girl, `What's your perfect little date, ${her}? 💕`,
-  [["Momos and a walk 🥟", "Cute choice. Good food and good company. 😌"], ["Coffee and long talks ☕", "Careful… we might talk all night. 🤭"], ["Movies and snacks 🎬", "That sounds like a very good plan. 🍿"], ["Surprise me 🎁", "Ooh, someone likes a little mystery! 😉"]], q6);
-const q6 = () => ask("city", boy(), `Pick one… what makes you smile fastest? 😊`,
-  [["A sweet message 💌", "Then I hope this one made you smile. 💗"], ["A silly joke 😂", "Good! I have plenty of bad ones. 😭"], ["A cute surprise 🌷", "Well… look around. This is one! 🤭"]], q7);
-const q7 = () => ask("candy", cat, `Last fun question, ${her}… choose your nickname! 🐱`,
-  [["Sunshine ☀️", "A bright choice for a bright girl. 💛"], ["Princess 👑", "Okay, your highness. 😌"], ["Trouble 😈", "I knew you looked mischievous. 😂"], ["Cutie pie 🍓", "Sweet choice. Very fitting! 🥰"]], game);
+const q5 = () => ask("sunset", girl, `What\'s your perfect little date, ${her}? 💕`,
+  [["Momos and a walk 🥟", "Cute choice. Good food and good company. 😌"], ["Coffee and long talks ☕", "Careful… we might talk all night. 🤭"], ["Movies and snacks 🎬", "That sounds like a very good plan. 🍿"], ["Surprise me 🎁", "Ooh, someone likes a little mystery! 😉"]], game);
 function game() {
   let n = 0;
   page("night", girl, `<h1>Catch 5 stars, ${her} ⭐</h1><p id="cnt">0 / 5</p><button id="star" style="width:auto;font-size:2rem">⭐</button>`);
@@ -465,17 +460,11 @@ const ticket = () => { rain(["🎉","💖","🌹"]); page("night", couple,
   [["Send to " + YOUR_NAME + " 💌", () => { if ($("msg").value) answers.push("Message → " + $("msg").value); finish(); }, "main"]]); };
 
 function finish() {
-  const ticketText = her + " replied to your little surprise 💌\n" + answers.join("\n");
+  const ticketText = "💌 HER REPLY TO ASHOK 💌\nName: " + her + "\n\n" + answers.join("\n") + "\n\nSent from the little surprise website 💗";
+  const whatsappUrl = "https://wa.me/97577458410?text=" + encodeURIComponent(ticketText);
   page("sakura", cat,
-    `<h1>Your little reply is ready, ${her} 💌</h1><p>Nothing has been sent anywhere. Your choices stay on this device.</p><p>You can copy your little date note if you want to share it yourself.</p>`,
-    [["Copy my reply 📋", async () => {
-      try {
-        await navigator.clipboard.writeText(ticketText);
-        page("sunset", couple, `<h1>Copied with love 💖</h1><p>Your reply is on your clipboard. Share it only if you want to.</p>`, [["One last surprise ✨", finale, "main"]]);
-      } catch {
-        page("sunset", couple, `<h1>One last surprise 💖</h1><p>Clipboard access is not available here, but your surprise is still complete.</p>`, [["Reveal it ✨", finale, "main"]]);
-      }
-    }, "main"], ["Skip to the surprise ✨", finale]]);
+    `<h1>Your answers are ready, ${her} 💌</h1><p>Tap the WhatsApp button below. Your name and every answer will be added to a message for Ashok.</p><p><b>Important:</b> WhatsApp will open with your message ready. Please tap <b>Send</b> there so Ashok receives all your answers. 💗</p>`,
+    [["Send my answers to Ashok on WhatsApp 💚", () => { window.location.href = whatsappUrl; }, "main"], ["One last surprise ✨", finale]]);
 }
 function finale() {
   page("night", `<div class="finale-portrait"><div class="finale-orbit">✦　♡　✦</div><img src="${PHOTO}" alt="Ashok"><span class="finale-heart">♡</span></div>`, `<div class="finale-card"><div class="intro-kicker">ONE LAST THING</div><div class="finale-script">Just for you, ${her} 💗</div><h1>And now… meet the human behind the little surprise. 🌹</h1><p>I hope this made you smile. You deserve all the sweetest things. ✨</p><div class="maker-sign">With love and a shy smile,<br><strong>${YOUR_NAME}</strong> ♡</div><div class="finale-confetti">🌸 💖 ✨ 🦋 💫</div></div>`);
