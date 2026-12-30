@@ -359,6 +359,7 @@ function ask(scene, actor, question, choices, next) {
   page(scene, actor, `<h1>${question}</h1>`, choices.map(([label, comeback]) => [label, () => {
     answers.push(question.replace(/<[^>]*>/g, " ") + " → " + label);
     rain(["✨","💫","🌸"]);
+    speakAsWhiskers(comeback);
     page(scene, actor, `<h1>${comeback}</h1>`, [["Next 👉", next, "main"]]);
   }]));
 }
@@ -431,7 +432,7 @@ function openCatAssistant() {
 let assistantIntroduced = false;
 const hello = () => {
   page("sakura", cat, `<div class="whiskers-intro"><div class="whiskers-bubble">MEOW! 💌</div><div class="whiskers-title">Hey ${her}! 💗</div><p>I'm Whiskers, Ashok's tiny helper. 🐾</p><div class="assistant-maker"><img src="${PHOTO}" alt="A little hello from Ashok"><span>And this is my favourite human… Ashok! ♡</span></div><p>I'll ask the questions. You just be yourself. 🤭</p><div class="paw-trail">🐾 ✨ 🐾</div></div>`,
-    [["Aww, let’s go! 💗", () => { rain(["💖","🐾","✨","🌸"]); q1(); }, "main"], ["Need help? 🐱", openCatAssistant]]);
+    [["Aww, let’s go! 💗", () => { rain(["💖","🐾","✨","🌸"]); q1(); }, "main"], ["Hear me again 🔊", () => speakAsWhiskers(`Meowww, hi ${her}! I'm Whiskers, Ashok's tiny helper. I hope this little game makes you smile. Let's have some fun!`)], ["Need help? 🐱", openCatAssistant]]);
   if (!assistantIntroduced) {
     assistantIntroduced = true;
     speakAsWhiskers(`Meowww, hi ${her}! Ashok made this little surprise for you. I hope it makes you smile. Ready to have some fun?`);
@@ -446,7 +447,9 @@ const q3 = () => ask("candy", cat, `Choose your flirting style, ${her} 😚`,
 const q4 = () => ask("candy", cat, `Be honest, ${her}… who should text first? 📱`,
   [["Me 😎", "Ooh, confident! I like that. 😏"], ["Him 🙄", "Ashok, you heard that. Pick up your phone! 😂"], ["The cat 🐱", "Meow! I accept fish and compliments. 🐟"]], q5);
 const q5 = () => ask("sunset", girl, `What\'s your perfect little date, ${her}? 💕`,
-  [["Momos and a walk 🥟", "Cute choice. Good food and good company. 😌"], ["Coffee and long talks ☕", "Careful… we might talk all night. 🤭"], ["Movies and snacks 🎬", "That sounds like a very good plan. 🍿"], ["Surprise me 🎁", "Ooh, someone likes a little mystery! 😉"]], game);
+  [["Momos and a walk 🥟", "Cute choice. Good food and good company. 😌"], ["Coffee and long talks ☕", "Careful… we might talk all night. 🤭"], ["Movies and snacks 🎬", "That sounds like a very good plan. 🍿"], ["Surprise me 🎁", "Ooh, someone likes a little mystery! 😉"]], q6);
+const q6 = () => ask("city", cat, `One important question, ${her}… if Ashok were a snack, what would he be? 😂`,
+  [["Momo 🥟", "Steamy, soft and impossible to say no to. Whiskers approves. 😹"], ["Chilli 🌶️", "A little spicy… handle with care! 😂"], ["Chocolate 🍫", "Sweet answer. I'm watching you two. 👀"], ["Burnt toast 🍞", "OUCH. I'll tell him you said that. 🤣"]], game);
 function game() {
   let n = 0;
   page("night", girl, `<h1>Catch 5 stars, ${her} ⭐</h1><p id="cnt">0 / 5</p><button id="star" style="width:auto;font-size:2rem">⭐</button>`);
@@ -559,20 +562,33 @@ function chooseWhiskersVoice() {
 }
 function speakAsWhiskers(words) {
   if (!whiskersVoiceOn || !("speechSynthesis" in window) || !words) return;
-  window.speechSynthesis.cancel();
+  const synth = window.speechSynthesis;
+  // Android/Chrome can leave speech paused after a page transition; resume before speaking.
+  synth.resume();
   const clean = words.replace(/🐾|♡/g, "").replace(/\s+/g, " ").trim().slice(0, 360);
   const utterance = new SpeechSynthesisUtterance(clean);
-  utterance.rate = 1.08; utterance.pitch = 1.14; utterance.volume = 0.96;
-  whiskersVoice = chooseWhiskersVoice();
-  if (whiskersVoice) utterance.voice = whiskersVoice;
-  utterance.lang = whiskersVoice?.lang || "en-US";
-  window.speechSynthesis.speak(utterance);
+  utterance.rate = 0.98; utterance.pitch = 1.2; utterance.volume = 1;
+  const useVoice = () => {
+    whiskersVoice = chooseWhiskersVoice();
+    if (whiskersVoice) { utterance.voice = whiskersVoice; utterance.lang = whiskersVoice.lang; }
+    else utterance.lang = "en-US";
+    synth.speak(utterance);
+  };
+  // Wait briefly for the device's voice list, but keep a reliable default fallback.
+  const voices = synth.getVoices();
+  if (voices.length) useVoice();
+  else {
+    let started = false;
+    const ready = () => { if (started) return; started = true; synth.removeEventListener?.("voiceschanged", ready); useVoice(); };
+    synth.addEventListener?.("voiceschanged", ready);
+    setTimeout(ready, 450);
+  }
 }
 $("voice").onclick = () => {
   whiskersVoiceOn = !whiskersVoiceOn;
   if (!whiskersVoiceOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
   $("voice").textContent = whiskersVoiceOn ? "🐱 Voice on" : "🔇 Voice off";
-  // Voice is only used for Whiskers' one-time introduction.
+  if (whiskersVoiceOn) speakAsWhiskers("Meow! Voice is back, human. Did you miss my adorable little voice? Obviously you did. 😹");
 }
 start();
 </script>
