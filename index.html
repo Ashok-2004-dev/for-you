@@ -196,7 +196,7 @@ button.main:hover{transform:translateY(-2px);box-shadow:0 0 26px #ff83adbb,0 8px
 .whiskers-intro{position:relative;margin:4px auto 10px;padding:14px 12px 12px;border-radius:22px;background:linear-gradient(145deg,#fffdf9,#ffe0ed);border:1px solid #fff;box-shadow:0 10px 24px #9d4e7a22;overflow:hidden}
 .whiskers-intro:before{content:"♡";position:absolute;right:13px;top:10px;color:#ff8bb3;font-size:1.8rem;animation:heartBeat 1.2s infinite}
 .whiskers-bubble{display:inline-block;padding:6px 12px;border-radius:18px;background:#fff0f6;color:#bd4c7b;font-size:.68rem;font-weight:900;letter-spacing:.12em;animation:pop .55s both}
-.whiskers-title{margin:8px 0 5px;color:#a33166;font-size:1.35rem;font-weight:900;animation:helloBounce 1.8s ease-in-out infinite}
+.whiskers-title{margin:8px 0 5px;color:#a33166;font-size:1.4rem;font-weight:900;animation:helloBounce .95s ease-in-out infinite;text-shadow:0 3px 12px #ff8bb377}.name-pop{display:inline-block;color:#e13d88;animation:namePop .85s ease-in-out infinite alternate;transform-origin:center;text-shadow:0 0 12px #ff8fc9,0 2px 0 #fff}.whiskers-sparkles{font-size:1.15rem;letter-spacing:.22em;animation:pawDance 1.5s ease-in-out infinite}@keyframes namePop{from{transform:translateY(2px) scale(.96) rotate(-2deg)}to{transform:translateY(-5px) scale(1.12) rotate(2deg)}}
 .whiskers-intro p{margin:5px 0;color:#74445b;font-size:.92rem}
 .paw-trail{margin-top:8px;font-size:1.2rem;letter-spacing:.4em;animation:pawDance 2s ease-in-out infinite}
 @keyframes helloBounce{50%{transform:translateY(-4px) scale(1.025)}}@keyframes pawDance{50%{transform:translateX(7px) rotate(-3deg)}}
@@ -431,11 +431,11 @@ function openCatAssistant() {
 }
 let assistantIntroduced = false;
 const hello = () => {
-  page("sakura", cat, `<div class="whiskers-intro"><div class="whiskers-bubble">MEOW! 💌</div><div class="whiskers-title">Hey ${her}! 💗</div><p>I'm Whiskers, Ashok's tiny helper. 🐾</p><div class="assistant-maker"><img src="${PHOTO}" alt="A little hello from Ashok"><span>And this is my favourite human… Ashok! ♡</span></div><p>I'll ask the questions. You just be yourself. 🤭</p><div class="paw-trail">🐾 ✨ 🐾</div></div>`,
-    [["Aww, let’s go! 💗", () => { rain(["💖","🐾","✨","🌸"]); q1(); }, "main"], ["Hear me again 🔊", () => speakAsWhiskers(`Meowww, hi ${her}! I'm Whiskers, Ashok's tiny helper. I hope this little game makes you smile. Let's have some fun!`)], ["Need help? 🐱", openCatAssistant]]);
+  page("sakura", cat, `<div class="whiskers-intro"><div class="whiskers-bubble">MEOW! 💌</div><div class="whiskers-title">Hey <span class="name-pop">${her}</span>! 💗✨</div><div class="whiskers-sparkles">🌸 💖 🦋 ✨ 😽</div><p>I'm Whiskers, Ashok's tiny helper. 🐾💕</p><div class="assistant-maker"><img src="${PHOTO}" alt="A little hello from Ashok"><span>And this is my favourite human… Ashok! ♡</span></div><p>I'll ask the questions. You just be yourself. 🤭💞</p><div class="paw-trail">🐾 ✨ 🐾 💗 🐾</div></div>`,
+    [["Aww, let’s go! 💗", () => { rain(["💖","🐾","✨","🌸"]); q1(); }, "main"], ["Hear me again 🔊", () => speakAsWhiskers(`Meowww, hiiii ${her}! 😽💖 I'm Whiskers, Ashok's tiny helper. Let's have fun, collect smiles and maybe tease Ashok a little! 🤭🐾`)], ["Need help? 🐱", openCatAssistant]]);
   if (!assistantIntroduced) {
     assistantIntroduced = true;
-    speakAsWhiskers(`Meowww, hi ${her}! Ashok made this little surprise for you. I hope it makes you smile. Ready to have some fun?`);
+    speakAsWhiskers(`Meowww, hiiii ${her}! 😽💖 Ashok made this tiny surprise just for you. You're looking extra cute already! Ready for fun, giggles and a little teasing? 🐾✨`);
   }
 };
 const q1 = () => ask("sunset", girl, `${her}, what\'s your biggest green flag? 😏`,
@@ -567,7 +567,7 @@ function speakAsWhiskers(words) {
   synth.resume();
   const clean = words.replace(/🐾|♡/g, "").replace(/\s+/g, " ").trim().slice(0, 360);
   const utterance = new SpeechSynthesisUtterance(clean);
-  utterance.rate = 0.98; utterance.pitch = 1.2; utterance.volume = 1;
+  utterance.rate = 1.24; utterance.pitch = 1.22; utterance.volume = 1;
   const useVoice = () => {
     whiskersVoice = chooseWhiskersVoice();
     if (whiskersVoice) { utterance.voice = whiskersVoice; utterance.lang = whiskersVoice.lang; }
