@@ -563,26 +563,34 @@ function chooseWhiskersVoice() {
 function speakAsWhiskers(words) {
   if (!whiskersVoiceOn || !("speechSynthesis" in window) || !words) return;
   const synth = window.speechSynthesis;
-  // Android/Chrome can leave speech paused after a page transition; resume before speaking.
-  synth.resume();
-  const clean = words.replace(/🐾|♡/g, "").replace(/\s+/g, " ").trim().slice(0, 360);
+  // Speak immediately inside the tap/click handler. Some Android browsers block
+  // speech that is deferred until the voiceschanged event or a timer fires.
+  try { synth.cancel(); synth.resume(); } catch (_) {}
+  const clean = words
+    .replace(/🐾|♡/g, "")
+    .replace(/[😽💖✨🤭🌸💕😹😂👀🥰💗]/g, "")
+    .replace(/\s+/g, " ").trim().slice(0, 360);
   const utterance = new SpeechSynthesisUtterance(clean);
-  utterance.rate = 1.24; utterance.pitch = 1.22; utterance.volume = 1;
-  const useVoice = () => {
-    whiskersVoice = chooseWhiskersVoice();
-    if (whiskersVoice) { utterance.voice = whiskersVoice; utterance.lang = whiskersVoice.lang; }
-    else utterance.lang = "en-US";
-    synth.speak(utterance);
-  };
-  // Wait briefly for the device's voice list, but keep a reliable default fallback.
-  const voices = synth.getVoices();
-  if (voices.length) useVoice();
-  else {
-    let started = false;
-    const ready = () => { if (started) return; started = true; synth.removeEventListener?.("voiceschanged", ready); useVoice(); };
-    synth.addEventListener?.("voiceschanged", ready);
-    setTimeout(ready, 450);
+  utterance.rate = 1.18;
+  utterance.pitch = 1.18;
+  utterance.volume = 1;
+  utterance.lang = "en-US";
+  // Use a voice only when the device has already exposed its voice list.
+  // Never delay the actual speak() call waiting for voices to load.
+  const available = synth.getVoices();
+  const selected = chooseWhiskersVoice();
+  if (available.length && selected) {
+    whiskersVoice = selected;
+    utterance.voice = selected;
+    utterance.lang = selected.lang || "en-US";
   }
+  utterance.onstart = () => { $("voice").textContent = "🐱 Meow is speaking…"; };
+  const restoreVoiceLabel = () => {
+    $("voice").textContent = whiskersVoiceOn ? "🐱 Voice on" : "🔇 Voice off";
+  };
+  utterance.onend = restoreVoiceLabel;
+  utterance.onerror = restoreVoiceLabel;
+  synth.speak(utterance);
 }
 $("voice").onclick = () => {
   whiskersVoiceOn = !whiskersVoiceOn;
