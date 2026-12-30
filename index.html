@@ -373,7 +373,9 @@ function start() {
     if (opened) return; opened = true;
     letter.classList.add("mail-launched");
     rain(["💗","✨","🌸","💌","🫧"]);
-    speakIntroBoy("Hey! I made this just for you. Follow along and have fun, okay?");
+    // The envelope tap is the first reliable user gesture on mobile.
+    // Start Whiskers' greeting here rather than waiting for a later screen.
+    speakAsWhiskers("Meowww! Hiiii! I'm Whiskers, Ashok's tiny helper. Welcome to your little surprise! Let's have some fun!");
     setTimeout(() => {
       page("sakura", "", `<div class="intro-kicker">JUST A LITTLE GAME ♡</div><h1>Hey, you. ♡</h1><p>First things first: this is just a fun little game, not a serious test. 😄</p><p>A little flirting, silly choices and cute surprises. No pressure at all — just enjoy yourself. 💗</p><p class="maker-sign">At the end, you can send your answers on WhatsApp <b>or take a screenshot</b> and share it with Ashok. Your choice. 💌</p>`,
         [["Okay, I'm listening 🥰", () => { playMusic(); askName(); }, "main"]]);
